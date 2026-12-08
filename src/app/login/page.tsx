@@ -54,6 +54,9 @@ export default async function StaffLoginPage({
         <p className="mt-6 text-center text-xs text-zinc-400">
           Ügyfél vagy? <Link href="/portal/login" className="text-brand-gold hover:underline">Ügyfélportál belépés</Link>
         </p>
+        <p className="mt-1 text-center text-xs text-zinc-400">
+          Friss telepítés, még nincs fiókod? <Link href="/setup" className="text-brand-gold hover:underline">Első admin fiók létrehozása</Link>
+        </p>
       </div>
     </div>
   );
