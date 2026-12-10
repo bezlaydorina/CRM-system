@@ -22,8 +22,7 @@ export default async function AdminSettingsPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card>
           <h2 className="mb-3 text-sm font-semibold text-zinc-700">Ügynökség</h2>
-          <p className="text-sm text-zinc-600">Név: {org?.name}</p>
-          <OrganizationBrandingForm logoDisplayUrl={logoDisplayUrl} primaryColor={org?.primaryColor ?? null} customDomain={org?.customDomain ?? null} />
+          <OrganizationBrandingForm logoDisplayUrl={logoDisplayUrl} name={org?.name ?? ""} primaryColor={org?.primaryColor ?? null} customDomain={org?.customDomain ?? null} />
         </Card>
         <Card>
           <h2 className="mb-3 text-sm font-semibold text-zinc-700">Saját profil</h2>
