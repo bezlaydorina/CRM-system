@@ -73,7 +73,7 @@ export function OrganizationBrandingForm({
         )}
         <label className="text-xs font-medium text-zinc-600">
           Logó csere
-          <input ref={logoInputRef} name="logo" type="file" accept="image/*" className="mt-1 block text-xs file:mr-2 file:rounded-md file:border-0 file:bg-zinc-100 file:px-2 file:py-1 file:text-xs" />
+          <input ref={logoInputRef} type="file" accept="image/*" className="mt-1 block text-xs file:mr-2 file:rounded-md file:border-0 file:bg-zinc-100 file:px-2 file:py-1 file:text-xs" />
         </label>
       </div>
       <label className="block text-xs font-medium text-zinc-600">
