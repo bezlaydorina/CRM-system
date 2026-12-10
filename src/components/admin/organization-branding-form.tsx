@@ -6,10 +6,12 @@ import { updateOrganizationBrandingAction, startLogoUploadAction, finishLogoUplo
 
 export function OrganizationBrandingForm({
   logoDisplayUrl,
+  name,
   primaryColor,
   customDomain,
 }: {
   logoDisplayUrl: string | null;
+  name: string;
   primaryColor: string | null;
   customDomain: string | null;
 }) {
@@ -74,6 +76,10 @@ export function OrganizationBrandingForm({
           <input ref={logoInputRef} name="logo" type="file" accept="image/*" className="mt-1 block text-xs file:mr-2 file:rounded-md file:border-0 file:bg-zinc-100 file:px-2 file:py-1 file:text-xs" />
         </label>
       </div>
+      <label className="block text-xs font-medium text-zinc-600">
+        Ügynökség neve
+        <input name="name" defaultValue={name} required className="mt-1 w-full rounded-lg border border-zinc-300 px-2 py-1.5 text-sm" />
+      </label>
       <label className="block text-xs font-medium text-zinc-600">
         Elsődleges márkaszín
         <div className="mt-1 flex items-center gap-2">

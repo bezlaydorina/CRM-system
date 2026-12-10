@@ -17,13 +17,14 @@ function revalidateBrandingSurfaces() {
 export async function updateOrganizationBrandingAction(formData: FormData) {
   const session = await requireStaffSession();
 
+  const name = String(formData.get("name") ?? "").trim();
   const primaryColorRaw = String(formData.get("primaryColor") ?? "").trim();
   const primaryColor = HEX_COLOR.test(primaryColorRaw) ? primaryColorRaw : null;
   const customDomain = String(formData.get("customDomain") ?? "").trim() || null;
 
   await prisma.organization.update({
     where: { id: session.organizationId },
-    data: { primaryColor, customDomain },
+    data: { ...(name ? { name } : {}), primaryColor, customDomain },
   });
 
   revalidateBrandingSurfaces();

@@ -35,3 +35,18 @@ export async function createTeamMemberAction(formData: FormData) {
 
   revalidatePath("/admin/csapat");
 }
+
+export async function deleteTeamMemberAction(id: string) {
+  const session = await requireStaffSession();
+  if (id === session.teamMemberId) return;
+
+  const member = await prisma.teamMember.findUnique({ where: { id } });
+  if (!member || member.organizationId !== session.organizationId) return;
+
+  await prisma.$transaction([
+    prisma.teamAssignment.deleteMany({ where: { teamMemberId: id } }),
+    prisma.teamMember.delete({ where: { id } }),
+  ]);
+
+  revalidatePath("/admin/csapat");
+}

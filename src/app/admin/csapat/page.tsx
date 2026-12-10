@@ -1,11 +1,15 @@
 import { prisma } from "@/lib/prisma";
 import { PageHeader, Card, Avatar, Badge } from "@/components/ui";
 import { TEAM_ROLES } from "@/lib/enums";
+import { getSession } from "@/lib/auth";
 import { createTeamMemberAction } from "@/lib/actions/team-actions";
 import { connectGoogleCalendarAction, disconnectGoogleCalendarAction } from "@/lib/actions/google-calendar-actions";
+import { DeleteTeamMemberButton } from "@/components/admin/delete-team-member-button";
 
 export default async function TeamPage({ searchParams }: { searchParams: Promise<{ q?: string; error?: string; connected?: string }> }) {
   const { q = "", error, connected } = await searchParams;
+  const session = await getSession();
+  const currentTeamMemberId = session?.kind === "staff" ? session.teamMemberId : null;
   const members = await prisma.teamMember.findMany({
     where: q
       ? { OR: [{ name: { contains: q } }, { jobRole: { contains: q } }] }
@@ -61,6 +65,11 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
                 </form>
               )}
             </div>
+            {m.id !== currentTeamMemberId ? (
+              <div className="mt-2 border-t border-zinc-100 pt-2">
+                <DeleteTeamMemberButton teamMemberId={m.id} name={m.name} />
+              </div>
+            ) : null}
           </Card>
         ))}
 
