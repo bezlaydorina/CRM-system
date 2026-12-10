@@ -14,7 +14,7 @@ export async function createPortalSetupToken(contactId: string) {
   return `${getAppUrl()}/jelszo-beallitas/${token}`;
 }
 
-export async function createStaffSetupToken(teamMemberId: string) {
+export async function createStaffSetupPath(teamMemberId: string) {
   const { token } = await prisma.authToken.create({
     data: {
       purpose: "STAFF_SET_PASSWORD",
@@ -22,7 +22,11 @@ export async function createStaffSetupToken(teamMemberId: string) {
       expiresAt: new Date(Date.now() + TOKEN_TTL_DAYS * 24 * 60 * 60 * 1000),
     },
   });
-  return `${getAppUrl()}/jelszo-beallitas/${token}`;
+  return `/jelszo-beallitas/${token}`;
+}
+
+export async function createStaffSetupToken(teamMemberId: string) {
+  return `${getAppUrl()}${await createStaffSetupPath(teamMemberId)}`;
 }
 
 export async function findValidAuthToken(token: string) {
