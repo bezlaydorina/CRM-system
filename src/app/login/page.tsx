@@ -12,9 +12,9 @@ export default async function StaffLoginPage({
     <div className="flex flex-1 items-center justify-center bg-gradient-to-br from-brand-maroon to-brand-text px-4">
       <div className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-xl">
         <div className="mb-6 text-center">
-          {/* eslint-disable-next-line @next/next/no-img-element -- statikus alapértelmezett Bezlay Solutions embléma */}
-          <img src="/icons/icon-512.png" alt="Bezlay Solutions" className="mx-auto mb-3 h-12 w-12 rounded-xl object-contain" />
-          <h1 className="text-xl font-semibold text-brand-text">Bezlay Solutions &middot; Belső bejelentkezés</h1>
+          {/* eslint-disable-next-line @next/next/no-img-element -- statikus Bezlay Solutions logó, teljes egészében */}
+          <img src="/brand/bezlay-logo-full.png" alt="Bezlay Solutions" className="mx-auto mb-3 h-32 w-32 object-contain" />
+          <h1 className="text-xl font-semibold text-brand-text">Belső bejelentkezés</h1>
           <p className="mt-1 text-sm text-zinc-500">Csapattagoknak (Admin, Ügyfélfelelős, Sales, Fejlesztő)</p>
         </div>
         {error ? (
