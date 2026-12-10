@@ -2,10 +2,10 @@
 // schema (SQLite has no native enum support in Prisma).
 
 export const ACCOUNT_LIFECYCLE_STAGES = [
-  { key: "CSM_CONTACT", label: "CSM felveszi a kapcsolatot" },
+  { key: "KAPCSOLATFELVETEL", label: "Kapcsolatfelvétel" },
   { key: "MEETING", label: "Belépett · egyeztetés" },
   { key: "ONBOARDING_FORM", label: "Onboarding kitöltése" },
-  { key: "WAITING_IMAGES", label: "Képek feltöltésére vár" },
+  { key: "WAITING_IMAGES", label: "Anyagok feltöltésére vár" },
   { key: "LANDING_IN_PROGRESS", label: "Landing készül" },
   { key: "LANDING_REVIEW", label: "Landing visszaküldés" },
   { key: "IN_REVISION", label: "Javításon" },
@@ -27,7 +27,7 @@ export function isAccountLive(lifecycleStage: string) {
   return lifecycleStage === "LIVE" || lifecycleStage === "RETAINED";
 }
 
-export const TEAM_ROLES = ["Admin", "CSM", "Closer", "Setter", "Fejlesztő", "Értékesítő"] as const;
+export const TEAM_ROLES = ["Admin", "Ügyfélfelelős", "Closer", "Setter", "Fejlesztő", "Értékesítő"] as const;
 
 export const CUSTOM_FIELD_TYPES = [
   { key: "TEXT", label: "Szöveg" },
@@ -69,10 +69,11 @@ export const TASK_STATUS_COLUMNS = [
 ] as const;
 
 export const APPROVAL_TYPES = [
-  { key: "CREATIVE", label: "Kreatívok" },
   { key: "LANDING", label: "Landing oldalak" },
-  { key: "COPY", label: "Szövegek" },
-  { key: "IMAGE", label: "Elutasított képek" },
+  { key: "WEBOLDAL", label: "Weboldal" },
+  { key: "WEBSHOP", label: "Webshop" },
+  { key: "AUTOMATIZACIO", label: "AI automatizáció" },
+  { key: "EGYEDI_RENDSZER", label: "Egyedi szoftver" },
 ] as const;
 
 export const APPROVAL_STATUSES = [
@@ -134,31 +135,10 @@ export const INDUSTRIES = [
   "Egyéb",
 ] as const;
 
-export const ACCOUNT_PACKAGES = [
-  {
-    key: "START",
-    label: "Start",
-    monthlyFee: 150000,
-    setupFee: 780000,
-    custom: false,
-    description: "Egy folyamat automatizálása, ügyfélportál belépés, rövid bevezetési idő, weboldal/webshop redesign vagy landing oldal.",
-  },
-  {
-    key: "GROWTH",
-    label: "Growth",
-    monthlyFee: 300000,
-    setupFee: 1900000,
-    custom: false,
-    description: "CRM bevezetés + testreszabás, 2-3 automatizáció, szükség esetén betanítás, ügyfélportál belépés, weboldal/webshop redesign vagy landing oldal.",
-  },
-  {
-    key: "NEXT_LEVEL",
-    label: "Next Level",
-    monthlyFee: 0,
-    setupFee: 0,
-    custom: true,
-    description: "Teljesen egyedi weboldal vagy webshop, applikáció, belső rendszer, több rendszer teljes összekötése, folyamatos fejlesztési partnerség.",
-  },
+export const QUOTE_STATUSES = [
+  { key: "SENT", label: "Kiküldve" },
+  { key: "ACCEPTED", label: "Elfogadva" },
+  { key: "REJECTED", label: "Elutasítva" },
 ] as const;
 
 export const CONTRACT_STATUSES = [

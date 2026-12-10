@@ -18,7 +18,10 @@ export async function generateManualReportAction() {
   });
   if (usedThisMonth >= 1) return;
 
-  const projects = await prisma.project.findMany({ where: { accountId } });
+  const [projects, latestMetric] = await Promise.all([
+    prisma.project.findMany({ where: { accountId } }),
+    prisma.accountMetric.findFirst({ where: { accountId }, orderBy: { period: "desc" } }),
+  ]);
   const completedProjects = projects.filter((p) => COMPLETED_STATUSES.includes(p.status)).length;
   const activeProjects = projects.length - completedProjects;
   const totalBudget = projects.reduce((sum, p) => sum + p.budget, 0);
@@ -37,6 +40,10 @@ export async function generateManualReportAction() {
         completedProjects,
         totalBudget,
         nextDeadline: nextDeadline ? nextDeadline.toISOString() : null,
+        websiteVisitors: latestMetric?.websiteVisitors ?? null,
+        webshopOrders: latestMetric?.webshopOrders ?? null,
+        webshopRevenue: latestMetric?.webshopRevenue ?? null,
+        automationRuns: latestMetric?.automationRuns ?? null,
       }),
     },
   });
@@ -54,7 +61,21 @@ export async function emailReportAction(reportId: string) {
   ]);
   if (!report || !primaryContact?.email) return;
 
-  const metrics = JSON.parse(report.metrics) as { activeProjects?: number; completedProjects?: number; totalBudget?: number };
+  const metrics = JSON.parse(report.metrics) as {
+    activeProjects?: number;
+    completedProjects?: number;
+    totalBudget?: number;
+    websiteVisitors?: number | null;
+    webshopOrders?: number | null;
+    webshopRevenue?: number | null;
+    automationRuns?: number | null;
+  };
+  const metricParts = [
+    metrics.websiteVisitors != null ? `${metrics.websiteVisitors} látogató` : null,
+    metrics.webshopOrders != null ? `${metrics.webshopOrders} rendelés` : null,
+    metrics.webshopRevenue != null ? formatHUF(metrics.webshopRevenue) : null,
+    metrics.automationRuns != null ? `${metrics.automationRuns} automatizáció-futás` : null,
+  ].filter(Boolean);
   await sendEmail({
     to: primaryContact.email,
     subject: `Heti riport – ${report.account.name}`,
@@ -64,6 +85,7 @@ export async function emailReportAction(reportId: string) {
       activeProjects: metrics.activeProjects ?? 0,
       completedProjects: metrics.completedProjects ?? 0,
       totalBudget: formatHUF(metrics.totalBudget ?? 0),
+      metricsLine: metricParts.length > 0 ? metricParts.join(" · ") : null,
     }),
   });
 

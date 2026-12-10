@@ -33,7 +33,7 @@ export default async function UgyfelekPage({
   }));
 
   const items: KanbanItem[] = accounts.map((a) => {
-    const csm = a.assignments.find((x) => x.role === "CSM")?.teamMember;
+    const accountOwner = a.assignments.find((x) => x.role === "Ügyfélfelelős")?.teamMember;
     const badge = paymentStatusBadge(a.payments);
     const days = daysInStage(a.lifecycleEnteredAt);
     return {
@@ -58,7 +58,7 @@ export default async function UgyfelekPage({
                 <Avatar key={asg.id} name={asg.teamMember.name} color={asg.teamMember.avatarColor} size={6} />
               ))}
             </div>
-            {csm ? <span className="text-[11px] text-zinc-400">CSM: {csm.name.split(" ")[0]}</span> : null}
+            {accountOwner ? <span className="text-[11px] text-zinc-400">Ügyfélfelelős: {accountOwner.name.split(" ")[0]}</span> : null}
           </div>
         </Link>
       ),
@@ -132,12 +132,12 @@ export default async function UgyfelekPage({
                 <th className="px-4 py-2">Iparág</th>
                 <th className="px-4 py-2">Szakasz</th>
                 <th className="px-4 py-2">Havi díj</th>
-                <th className="px-4 py-2">CSM</th>
+                <th className="px-4 py-2">Ügyfélfelelős</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-zinc-100">
               {accounts.map((a) => {
-                const csm = a.assignments.find((x) => x.role === "CSM")?.teamMember;
+                const accountOwner = a.assignments.find((x) => x.role === "Ügyfélfelelős")?.teamMember;
                 return (
                   <tr key={a.id} className="hover:bg-zinc-50">
                     <td className="px-4 py-2 font-medium text-zinc-800">
@@ -150,7 +150,7 @@ export default async function UgyfelekPage({
                       <Badge color="indigo">{ACCOUNT_LIFECYCLE_STAGES.find((s) => s.key === a.lifecycleStage)?.label}</Badge>
                     </td>
                     <td className="px-4 py-2">{formatHUF(a.monthlyFee)}</td>
-                    <td className="px-4 py-2 text-zinc-500">{csm?.name ?? "—"}</td>
+                    <td className="px-4 py-2 text-zinc-500">{accountOwner?.name ?? "—"}</td>
                   </tr>
                 );
               })}

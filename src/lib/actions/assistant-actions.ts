@@ -75,7 +75,7 @@ export async function askAssistantAction(question: string, history: AssistantMes
   const openOpportunities = opportunities.filter((o) => o.status === "OPEN");
   const unpaidPayments = payments.filter((p) => p.status !== "PAID");
 
-  const systemPrompt = `Te vagy "The Code asszisztens", a The Code ügynökség CRM-jének ügyfélportálba épített chatbotja.
+  const systemPrompt = `Te vagy "Bezlay Solutions asszisztens", a Bezlay Solutions ügynökség CRM-jének ügyfélportálba épített chatbotja.
 Kizárólag "${account?.name ?? "az ügyfél"}" saját, alább megadott adatai alapján válaszolj - semmilyen más ügyfél adatát nem ismered és nem is létezik számodra.
 Magyarul válaszolj, tömören (legfeljebb 3-4 mondatban), barátságos de profi hangnemben.
 Ha a kérdésre a megadott adatokból nem derül ki a válasz, mondd meg őszintén, és javasold, hogy keresse a csapatát élőben - ne találj ki adatot.

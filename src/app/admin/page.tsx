@@ -7,7 +7,7 @@ import { formatDistanceToNow } from "date-fns";
 import { hu } from "date-fns/locale";
 
 export default async function AdminDashboardPage() {
-  const [accounts, urgentTasks, recentOpportunities, newAccounts] = await Promise.all([
+  const [accounts, urgentTasks, recentOpportunities, newAccounts, quoteAggregate, recentQuotes] = await Promise.all([
     prisma.account.findMany({ where: { isInternalSales: false } }),
     prisma.task.findMany({
       where: { statusColumn: { not: "WAITING" } },
@@ -24,7 +24,20 @@ export default async function AdminDashboardPage() {
       where: { isInternalSales: false, createdAt: { gt: hoursAgo(48) } },
       orderBy: { createdAt: "desc" },
     }),
+    prisma.quote.aggregate({
+      where: { account: { isInternalSales: false } },
+      _count: { _all: true },
+      _sum: { amount: true },
+    }),
+    prisma.quote.findMany({
+      where: { account: { isInternalSales: false } },
+      orderBy: { createdAt: "desc" },
+      take: 5,
+      include: { account: true },
+    }),
   ]);
+  const quoteCount = quoteAggregate._count._all;
+  const quoteTotalValue = quoteAggregate._sum.amount ?? 0;
 
   const activeAccounts = accounts.filter((a) => a.status === "ACTIVE" && !a.isTestAccount);
   const liveAccounts = activeAccounts.filter((a) => isAccountLive(a.lifecycleStage));
@@ -36,7 +49,7 @@ export default async function AdminDashboardPage() {
 
   return (
     <div>
-      <PageHeader title="Dashboard" subtitle="The Code Zrt. – ügynökségi áttekintés" />
+      <PageHeader title="Dashboard" subtitle="Bezlay Solutions – ügynökségi áttekintés" />
 
       <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-4">
         <Card>
@@ -54,6 +67,36 @@ export default async function AdminDashboardPage() {
         <Card className={stuckAccounts.length > 0 ? "border-amber-300 bg-amber-50" : ""}>
           <p className="text-xs font-medium text-zinc-500">Elakadt ügyfelek (&gt;14 napja)</p>
           <p className="mt-1 text-2xl font-semibold text-amber-700">{stuckAccounts.length}</p>
+        </Card>
+      </div>
+
+      <div className="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <Card className="lg:col-span-2">
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="text-sm font-semibold text-zinc-700">Ajánlatok</h2>
+            <Link href="/admin/ajanlatok" className="text-xs font-medium text-brand-gold hover:underline">
+              Összes megnyitása →
+            </Link>
+          </div>
+          <div className="mb-3 flex gap-6">
+            <div>
+              <p className="text-xs text-zinc-500">Kiküldött ajánlatok</p>
+              <p className="text-xl font-semibold">{quoteCount}</p>
+            </div>
+            <div>
+              <p className="text-xs text-zinc-500">Összérték</p>
+              <p className="text-xl font-semibold">{formatHUF(quoteTotalValue)}</p>
+            </div>
+          </div>
+          <div className="divide-y divide-zinc-100">
+            {recentQuotes.map((q) => (
+              <div key={q.id} className="flex items-center justify-between py-1.5 text-sm">
+                <span className="font-medium text-zinc-800">{q.account.name}</span>
+                <span className="text-zinc-500">{formatHUF(q.amount)}</span>
+              </div>
+            ))}
+            {recentQuotes.length === 0 ? <p className="py-2 text-xs text-zinc-400">Még nincs ajánlat rögzítve</p> : null}
+          </div>
         </Card>
       </div>
 

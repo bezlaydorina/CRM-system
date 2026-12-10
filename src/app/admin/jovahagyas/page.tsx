@@ -12,7 +12,7 @@ export default async function CsmApprovalPage({
 }: {
   searchParams: Promise<{ type?: string; state?: string; accountId?: string }>;
 }) {
-  const { type = "CREATIVE", state = "internal", accountId = "" } = await searchParams;
+  const { type = "LANDING", state = "internal", accountId = "" } = await searchParams;
 
   const [items, accounts] = await Promise.all([
     prisma.approvalItem.findMany({
@@ -30,7 +30,7 @@ export default async function CsmApprovalPage({
 
   return (
     <div>
-      <PageHeader title="CSM Jóváhagyás" subtitle="Belső minőségkapu az ügyfélnek kiküldött tartalmakhoz" />
+      <PageHeader title="Jóváhagyások" subtitle="Belső minőségkapu az ügyfélnek kiküldött tartalmakhoz" />
 
       <Card className="mb-4">
         <h2 className="mb-3 text-sm font-semibold text-zinc-700">+ Új jóváhagyásra váró tétel</h2>

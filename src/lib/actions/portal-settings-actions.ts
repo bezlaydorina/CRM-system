@@ -41,8 +41,8 @@ export async function invitePortalTeammateAction(formData: FormData) {
   const setupUrl = await createPortalSetupToken(contact.id);
   await sendEmail({
     to: email,
-    subject: `Meghívó – ${account?.name ?? "The Code"} ügyfélportál`,
-    html: portalInviteEmail({ contactName: fullName, accountName: account?.name ?? "The Code", setupUrl }),
+    subject: `Meghívó – ${account?.name ?? "Bezlay Solutions"} ügyfélportál`,
+    html: portalInviteEmail({ contactName: fullName, accountName: account?.name ?? "Bezlay Solutions", setupUrl }),
   });
 
   revalidatePath("/portal/beallitasok");

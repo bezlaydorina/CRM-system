@@ -12,9 +12,8 @@ export default async function ClientLoginPage({
     <div className="flex flex-1 items-center justify-center bg-gradient-to-br from-brand-maroon to-brand-text px-4">
       <div className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-xl">
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-brand-gold text-lg font-bold text-white">
-            T
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- statikus Bezlay Solutions logó, teljes egészében */}
+          <img src="/brand/bezlay-logo-full.png" alt="Bezlay Solutions" className="mx-auto mb-3 h-36 w-36 rounded-full object-cover" />
           <h1 className="text-xl font-semibold text-brand-text">Ügyfélportál</h1>
           <p className="mt-1 text-sm text-zinc-500">Jelentkezz be a saját fiókodba</p>
         </div>
@@ -52,7 +51,7 @@ export default async function ClientLoginPage({
           </button>
         </form>
         <p className="mt-6 text-center text-xs text-zinc-400">
-          The Code csapattag vagy? <Link href="/login" className="text-brand-gold hover:underline">Belső bejelentkezés</Link>
+          Bezlay Solutions csapattag vagy? <Link href="/login" className="text-brand-gold hover:underline">Belső bejelentkezés</Link>
         </p>
       </div>
     </div>

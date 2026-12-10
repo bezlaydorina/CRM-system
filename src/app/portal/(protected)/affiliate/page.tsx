@@ -14,7 +14,7 @@ export default async function AffiliatePage() {
 
   return (
     <div>
-      <PageHeader title="Affiliate program" subtitle="1 ajánlás = 1 ingyen csomag örökre – halmozható jutalommal" />
+      <PageHeader title="Affiliate program" subtitle="1 sikeres ajánlás = 1 hónap ingyen" />
 
       <Card className="mb-6">
         <p className="text-sm text-zinc-600">Az egyedi ajánlói kódod:</p>
@@ -25,7 +25,7 @@ export default async function AffiliatePage() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Step n={1} title="Ajánld tovább" desc="Küldd el a kódod egy ismerős cégnek, akinek jól jönne a marketing." />
         <Step n={2} title="Ő szerződést köt" desc="Amint az ajánlott cég aláírja a szerződést, jóváírjuk az ajánlást." />
-        <Step n={3} title="Válassz csomagot, örökre ingyen" desc="Minden sikeres ajánlás után 1 hónap ingyenes csomagot kapsz, halmozva." />
+        <Step n={3} title="1 hónap ingyen" desc="Minden sikeres ajánlás után jóváírunk 1 hónap ingyenes szolgáltatást, halmozva." />
       </div>
 
       <Card className="mt-6">
@@ -46,8 +46,8 @@ export default async function AffiliatePage() {
 
       <p className="mt-6 text-xs text-zinc-400">
         Account: {account?.name} · Az ajánlás valóban rögzítésre kerül, és a szerződés aláírásakor automatikusan
-        jóváírásra kerül; a jutalom tényleges kifizetése (pl. 1 hónap jóváírása a számlázásban) ebben az MVP-ben
-        nem indít el valós pénzügyi motort, azt staff kézzel érvényesíti a Fizetések oldalon.
+        jóváírásra kerül; a jutalom tényleges kifizetése (1 hónap jóváírása a számlázásban) ebben az MVP-ben nem
+        indít el valós pénzügyi motort, azt staff kézzel érvényesíti a Fizetések oldalon.
       </p>
     </div>
   );

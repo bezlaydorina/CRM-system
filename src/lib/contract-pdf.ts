@@ -59,13 +59,13 @@ export async function generateContractPdf({ accountName, templateName, amount, c
   const contentWidth = PAGE_WIDTH - MARGIN * 2;
   let y = PAGE_HEIGHT - MARGIN;
 
-  page.drawText("The Code", { x: MARGIN, y, size: 11, font: bold, color: MAROON });
+  page.drawText("Bezlay Solutions", { x: MARGIN, y, size: 11, font: bold, color: MAROON });
   y -= 28;
   page.drawText(templateName, { x: MARGIN, y, size: 20, font: bold, color: MAROON });
   y -= 36;
 
   const today = new Date().toLocaleDateString("hu-HU");
-  const intro = `Jelen szolgáltatási szerződés létrejött a The Code Zrt. (a továbbiakban: Szolgáltató) és ${accountName} (a továbbiakban: Megrendelő) között ${today} napján, az alábbi feltételekkel.`;
+  const intro = `Jelen szolgáltatási szerződés létrejött a Bezlay Solutions (a továbbiakban: Szolgáltató) és ${accountName} (a továbbiakban: Megrendelő) között ${today} napján, az alábbi feltételekkel.`;
   for (const line of wrapText(intro, font, 11, contentWidth)) {
     page.drawText(line, { x: MARGIN, y, size: 11, font, color: TEXT });
     y -= 16;

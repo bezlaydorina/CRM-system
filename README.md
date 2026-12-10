@@ -1,6 +1,6 @@
-# The Code CRM
+# Bezlay Solutions CRM
 
-Multi-tenant ügynökségi CRM + fehér-címkés ügyfélportál, a `The Code CRM – Rendszerspecifikáció Claude Code-hoz` dokumentum alapján felépítve.
+Multi-tenant ügynökségi CRM + fehér-címkés ügyfélportál, a `Bezlay Solutions CRM – Rendszerspecifikáció Claude Code-hoz` dokumentum alapján felépítve.
 
 ## Tech stack
 
@@ -28,7 +28,7 @@ SESSION_SECRET="<bármilyen hosszú random string>"
 # Email küldéshez (meghívók, jelszó-beállító linkek, riport-email) - opcionális helyben:
 # RESEND_API_KEY nélkül minden email csak a konzolra íródik ki, nem küld semmit.
 RESEND_API_KEY=""
-EMAIL_FROM="The Code <onboarding@resend.dev>"
+EMAIL_FROM="Bezlay Solutions <onboarding@resend.dev>"
 NEXT_PUBLIC_APP_URL="http://localhost:3000"
 
 # Bankkártyás fizetéshez (Barion) - opcionális helyben:
@@ -56,8 +56,8 @@ Nyisd meg: http://localhost:3000
 
 | Felület | URL | Email | Jelszó |
 |---|---|---|---|
-| Belső (Service/Sales admin) | `/login` | `admin@thecode.hu` | `thecode123` |
-| Belső (CSM) | `/login` | `csm@thecode.hu` | `thecode123` |
+| Belső (Service/Sales admin) | `/login` | `admin@bezlaysolutions.hu` | `thecode123` |
+| Belső (Ügyfélfelelős) | `/login` | `ugyfelfelelos@bezlaysolutions.hu` | `thecode123` |
 | Ügyfélportál | `/portal/login` | `kapcsolat@zoldkert.hu` | `ugyfel123` |
 
 Minden csapattag jelszava `thecode123`, minden ügyfél elsődleges kontaktjáé `ugyfel123` (lásd `prisma/seed.ts`).
@@ -76,21 +76,22 @@ Admin nézetben a fejléc keresőjével bármelyik ügyfél portálját megnyith
    - `DIRECT_URL` = a direct connection string
    - `SESSION_SECRET` = egy hosszú random string (pl. `openssl rand -base64 32`)
    - `RESEND_API_KEY` = lásd az "Email küldés" szekciót lent – enélkül minden email (meghívók, jelszó-linkek, riport-email) kihagyásra kerül, a többi funkció változatlanul működik.
-   - `EMAIL_FROM` = pl. `"The Code <onboarding@resend.dev>"` verifikált domain nélkül, vagy `"The Code <hello@thecode.hu>"` ha a domain már verifikálva van a Resende-ben.
-   - `NEXT_PUBLIC_APP_URL` = az éles domain (pl. `https://crm.thecode.hu`) – ez kerül bele az emailekben küldött linkekbe és a Barion redirect/callback URL-jeibe.
+   - `EMAIL_FROM` = pl. `"Bezlay Solutions <onboarding@resend.dev>"` verifikált domain nélkül, vagy `"Bezlay Solutions <hello@bezlaysolutions.hu>"` ha a domain már verifikálva van a Resende-ben.
+   - `NEXT_PUBLIC_APP_URL` = az éles domain (pl. `https://crm.bezlaysolutions.hu`) – ez kerül bele az emailekben küldött linkekbe és a Barion redirect/callback URL-jeibe.
    - `BARION_POS_KEY`, `BARION_PAYEE_EMAIL`, `BARION_ENV` = lásd a "Fizetés (Barion)" szekciót lent – enélkül a "Fizetés" gomb hibaüzenetet ad, a többi funkció változatlanul működik.
    - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` = lásd a "Google Calendar szinkron" szekciót lent – enélkül a "Csatlakoztatás" gomb hibaüzenetet ad, a többi funkció változatlanul működik.
    - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` = lásd a "Fájltárolás (Supabase Storage)" szekciót lent – enélkül minden fájlfeltöltés (portál fájlok, jóváhagyások, logó, szerződés-PDF-ek) egy barátságos hibaüzenettel tér vissza, a többi funkció változatlanul működik.
+   - `BILLINGO_API_KEY`, `BILLINGO_BLOCK_ID` = lásd a "Számlázás (Billingo)" szekciót lent – enélkül nem kerül automatikusan kiállításra e-számla, a fizetési rekordok kézi nyilvántartása változatlanul működik.
 5. **Deploy** – a build parancs (`prisma migrate deploy && prisma generate && next build`, lásd `package.json`) minden deploy-nál automatikusan lefuttatja a függő migrációkat az éles adatbázison.
 6. **Első admin fiók** – a csapattagokat (TeamMember) a rendszeren belül kizárólag egy már bejelentkezett admin meghívója hozza létre (lásd "Csapat" oldal), ami egy teljesen friss, seed nélküli adatbázison lehetetlenné tenné az első bejelentkezést. Ezért az első deploy után nyisd meg a `https://<a-domained>/setup` oldalt, és hozd létre ott az első admin fiókodat (ügynökség név + saját email/jelszó) – ez a form automatikusan `/login`-ra irányít, amint már létezik legalább egy csapattag, így csak egyszer használható.
-7. **Seedelés (opcionális)** – a demó adatok (`npm run db:seed`) kitalált ügyfeleket hoznak létre; éles induláshoz ez nem szükséges (lásd fent a `/setup` oldalt az első fiókhoz), az admin a "+ Új ügyfél" formmal viszi fel a valós ügyfeleket. Ha mégis kellenek demó adatok a teszteléshez, a seedet a Supabase connection stringgel helyben kell futtatni (`DATABASE_URL=... DIRECT_URL=... npm run db:seed`), mert a Vercel build nem futtatja automatikusan. **Figyelem:** ha már futtattad a seedet, a `/setup` oldal nem érhető el többé (mivel már léteznek csapattagok) – ebben az esetben a seed által létrehozott `admin@thecode.hu` / `thecode123` demó fiókkal lehet belépni, és onnantól a "Csapat" oldalon felvenni a valós fiókokat/meghívókat.
+7. **Seedelés (opcionális)** – a demó adatok (`npm run db:seed`) kitalált ügyfeleket hoznak létre; éles induláshoz ez nem szükséges (lásd fent a `/setup` oldalt az első fiókhoz), az admin a "+ Új ügyfél" formmal viszi fel a valós ügyfeleket. Ha mégis kellenek demó adatok a teszteléshez, a seedet a Supabase connection stringgel helyben kell futtatni (`DATABASE_URL=... DIRECT_URL=... npm run db:seed`), mert a Vercel build nem futtatja automatikusan. **Figyelem:** ha már futtattad a seedet, a `/setup` oldal nem érhető el többé (mivel már léteznek csapattagok) – ebben az esetben a seed által létrehozott `admin@bezlaysolutions.hu` / `thecode123` demó fiókkal lehet belépni, és onnantól a "Csapat" oldalon felvenni a valós fiókokat/meghívókat.
 
 ## Email küldés (Resend)
 
 Minden meghívó-email (ügyfélportál csapattag, belső csapattag), jelszó-beállító link és a riport "Email" gomb a [Resend](https://resend.com)-en keresztül megy:
 
 1. Regisztrálj a [resend.com](https://resend.com)-on, hozz létre egy API kulcsot.
-2. Domain verifikáció nélkül azonnal tudsz küldeni egy `onboarding@resend.dev` tesztcímről (max. a saját, Resende-hez regisztrált email címedre) – ez jó teszteléshez, de élesben a sajátdomaines feladó (pl. `hello@thecode.hu`) ajánlott, amihez pár DNS rekordot (SPF/DKIM) kell felvenni a Resend "Domains" fülén.
+2. Domain verifikáció nélkül azonnal tudsz küldeni egy `onboarding@resend.dev` tesztcímről (max. a saját, Resende-hez regisztrált email címedre) – ez jó teszteléshez, de élesben a sajátdomaines feladó (pl. `hello@bezlaysolutions.hu`) ajánlott, amihez pár DNS rekordot (SPF/DKIM) kell felvenni a Resend "Domains" fülén.
 3. Állítsd be a `RESEND_API_KEY`-t (és opcionálisan `EMAIL_FROM`-ot) a Vercel környezeti változói közt.
 
 `RESEND_API_KEY` nélkül (pl. helyi fejlesztésnél) minden email-küldés csendben kimarad – a konzolba kiírja, mit küldött volna el, de minden más funkció (fiók létrehozása, meghívás, stb.) ugyanúgy működik.
@@ -107,6 +108,18 @@ Az ügyfélportál "Fizetések" oldalán és az admin "Fizetések" oldalán a "F
 A fizetés állapotát két helyről is ellenőrizzük (a Barion authoritative API-ján keresztül, sosem a nyers callback body-ból): a Barion callback webhookján (`/api/barion/callback`) és a fizetés utáni redirect-oldalon (`/fizetes/eredmeny`), amelyik előbb fut le.
 
 `BARION_POS_KEY`/`BARION_PAYEE_EMAIL` nélkül a "Fizetés" gomb egy "nincs beállítva" hibaüzenettel tér vissza, minden más funkció (fizetés manuális rögzítése/kézi "Fizetve" jelölés banki átutalásnál, stb.) változatlanul működik.
+
+## Számlázás (Billingo)
+
+Minden fizetési rekord rögzítésekor (admin "Fizetések" oldal "+ Új fizetés" form, és az ügyfél pénzügy fülén a "Számla kiállítása" gomb) a rendszer a [Billingo](https://www.billingo.hu) API-ján keresztül automatikusan kiállít és kiküld egy valódi e-számlát az ügyfélnek (`src/lib/billingo.ts`).
+
+1. Regisztrálj egy Billingo fiókot, és a Fiókbeállítások → Integrációk → API kulcsok alatt generálj egy API kulcsot.
+2. Nézd meg a Billingo fiókodban a használni kívánt "sorszámtartomány" (document block) azonosítóját – ez lesz a `BILLINGO_BLOCK_ID`.
+3. Add meg a `BILLINGO_API_KEY` és `BILLINGO_BLOCK_ID` változókat a Vercel környezeti változói közt.
+
+Az ügyfél adatlapján (Pénzügy fül) minden fizetési rekordhoz megjelenik a kiállított számla letöltési linkje és száma; a számla partnere az ügyfél cégneve/elsődleges kapcsolattartójának email címe alapján jön létre vagy kerül azonosításra a Billingo-ban.
+
+`BILLINGO_API_KEY`/`BILLINGO_BLOCK_ID` nélkül a fizetési rekordok ugyanúgy létrejönnek és kézzel kezelhetők (fizetve-jelölés stb.), csak automatikus e-számla nem kerül kiállításra – a "Számla kiállítása" gomb ekkor is elérhető marad, de nem csinál semmit, amíg a két változó nincs beállítva.
 
 ## Google Calendar szinkron
 
@@ -129,9 +142,9 @@ Az ügyfélportál telepíthető alkalmazásként (PWA): van `manifest.webmanife
 
 A service worker szándékosan konzervatív: csak a statikus app-shell asseteket (ikonok, offline oldal) cache-eli, minden `/api/` kérést és minden navigálást hálózat-elsőként kezel (csak teljes offline esetén esik vissza a cache-elt `/offline.html`-re) – egy CRM-ben az elavult, cache-elt ügyfél-/fizetési adat félrevezető lenne, ezért API-választ sosem cache-elünk. Nincs hozzá szükséges külső API-kulcs vagy fiók.
 
-## The Code asszisztens
+## Bezlay Solutions asszisztens
 
-Az ügyfélportál "The Code asszisztens" oldala valódi Claude (Anthropic) API-hívással válaszol az ügyfél saját, élő CRM-adatai alapján (RAG-szerűen: minden kérdés mellé odakerül kontextusként az adott account projektjeinek, leadjeinek, fizetéseinek és jóváhagyásainak aktuális állapota – más account adatát sosem látja a modell).
+Az ügyfélportál "Bezlay Solutions asszisztens" oldala valódi Claude (Anthropic) API-hívással válaszol az ügyfél saját, élő CRM-adatai alapján (RAG-szerűen: minden kérdés mellé odakerül kontextusként az adott account projektjeinek, leadjeinek, fizetéseinek és jóváhagyásainak aktuális állapota – más account adatát sosem látja a modell).
 
 1. Hozz létre egy API-kulcsot a [console.anthropic.com](https://console.anthropic.com)-on.
 2. Add meg az `ANTHROPIC_API_KEY` változót a Vercel környezeti változói közt.
@@ -152,7 +165,7 @@ Innentől az állapotot (Elküldve → Megtekintve → Aláírva/Elutasítva) a 
 
 ## Fájltárolás (Supabase Storage)
 
-Minden fájlfeltöltés (ügyfélportál fájlok, admin "CSM Jóváhagyás" tételek, ügynökség-logó, generált és aláírt szerződés-PDF-ek) egy privát Supabase Storage bucketbe (`uploads`) kerül a Supabase Storage REST API-ján keresztül (`src/lib/storage.ts`), nem a szerver lemezére – ez szükséges, mert Vercelen a `public/` mappa build után csak olvasható, a deploy-ok közt semmi nem marad meg belőle.
+Minden fájlfeltöltés (ügyfélportál fájlok, admin "Jóváhagyások" tételek, ügynökség-logó, generált és aláírt szerződés-PDF-ek) egy privát Supabase Storage bucketbe (`uploads`) kerül a Supabase Storage REST API-ján keresztül (`src/lib/storage.ts`), nem a szerver lemezére – ez szükséges, mert Vercelen a `public/` mappa build után csak olvasható, a deploy-ok közt semmi nem marad meg belőle.
 
 1. Hozz létre egy Supabase projektet, Storage alatt egy **privát** `uploads` bucketet (max. fájlméret: 50 MB).
 2. Project Settings → API alatt másold ki a Project URL-t és a `service_role` kulcsot.
@@ -163,7 +176,11 @@ Minden fájlfeltöltés (ügyfélportál fájlok, admin "CSM Jóváhagyás" tét
 
 ## Jóváhagyások
 
-A "CSM Jóváhagyás" oldalon a "+ Új jóváhagyásra váró tétel" formmal staff valódi fájlt (kép/videó) tölthet fel, ami a Supabase Storage-ba kerül (lásd fent). Nincs hozzá szükséges külön külső API-kulcs vagy fiók a Supabase-en felül.
+A "Jóváhagyások" oldalon a "+ Új jóváhagyásra váró tétel" formmal staff valódi fájlt tölthet fel, ami a Supabase Storage-ba kerül (lásd fent). Az öt kategória (Landing oldalak / Weboldal / Webshop / AI automatizáció / Egyedi szoftver) a Bezlay Solutions szolgáltatási kínálatát tükrözi. Nincs hozzá szükséges külön külső API-kulcs vagy fiók a Supabase-en felül.
+
+## Ajánlatok
+
+Az admin "Ajánlatok" oldalon staff rögzítheti a kiküldött, teljesen egyedi árazású ajánlatokat (ügyfél, cím, összeg), és nyomon követheti az állapotukat (Kiküldve / Elfogadva / Elutasítva). A dashboard és az "Ajánlatok" oldal egyaránt mutatja az összesített kiküldött darabszámot, az összértéket és az ügyfelenkénti bontást. Nincs hozzá szükséges külső API-kulcs.
 
 ## Automatikus riportok (Vercel Cron)
 
@@ -173,6 +190,8 @@ Minden aktív, élő (nem teszt, nem belső sales) ügyfélnek hetente/havonta a
 2. A Vercel automatikusan beállítja a `vercel.json`-ban megadott cron ütemezést a deploy után - nincs külön teendő.
 
 `CRON_SECRET` nélkül a `/api/cron/reports` végpont 503-at ad és nem fut le (nincs publikusan hívható riport-spam vektor); hibás `Authorization` headerrel 401-et. A manuális riport-készítés (ügyfélportál "Riportok" oldal) ettől függetlenül mindig működik.
+
+A projekt-adatok mellett a riport a weboldal/webshop/AI automatizáció teljesítményét is megjeleníti (látogatók, rendelések, bevétel, automatizáció-futások), amit staff havonta kézzel rögzít az ügyfél "Projektek és szolgáltatások" fülén – egyelőre nincs bekötve valós analitika-API (pl. Google Analytics, Shopify, n8n), ez egy későbbi bővítési pont.
 
 ## Affiliate program
 
@@ -205,13 +224,14 @@ Az ügyfél Adatok fülén rögzített belépési adatok (pl. weboldal admin jel
 - **Ügyfelek** – Lista + 12 szakaszos életciklus Kanban (drag&drop), 5 fülös adatlap (Áttekintés / CRM és leadek / Adatok és űrlapok / Projektek és szolgáltatások / Pénzügy), CSV export, jelszó módosítás, archiválás, törlés
 - **Mini-CRM** (ügyfelenként) – több pipeline, egyéni szakaszok, JSON-alapú egyéni mező builder, Kanban + Kapcsolatok táblázat nézet, 4 fülös opportunity szerkesztő (adatok / jegyzetek / tennivalók / aktivitás napló), webhook-alapú lead-befogadás (`/api/webhook/crm/:token`), globális "beérkező leadek" feed
 - **Feladatkezelés** – csapattagonkénti Kanban tábla, kategória szűrők, automatikus feladat-generálás (új ügyfél, elakadt onboarding, sikertelen fizetés)
-- **CSM Jóváhagyás** – `draft → pending_internal → pending_client → approved/rejected` állapotgép, ugyanaz a komponens az admin és a kliens oldalon, valódi fájlfeltöltéssel új tételekhez (lásd lent)
+- **Jóváhagyások** – `draft → pending_internal → pending_client → approved/rejected` állapotgép, ugyanaz a komponens az admin és a kliens oldalon, valódi fájlfeltöltéssel új tételekhez (lásd lent)
 - **Csapat** – csapattag-kezelés valós Google Calendar-csatlakoztatással (lásd fent)
 - **Szerződések** – valódi PDF-generálás + e-aláírás Dropbox Sign-on keresztül, automatikus állapotkövetéssel (lásd lent)
-- **The Code asszisztens** – valódi Claude API-hívás az ügyfél saját CRM-adatain, szabályalapú fallback-kel (lásd lent)
+- **Bezlay Solutions asszisztens** – valódi Claude API-hívás az ügyfél saját CRM-adatain, szabályalapú fallback-kel (lásd lent)
 - **Naptár** – közös csapat-naptár, csapattagonkénti Google Calendar OAuth-csatlakoztatás, valódi Meet-link generálás csatlakoztatott csapattagoknál (lásd lent)
-- **Fizetések** – egyszeri/havi díjak nyilvántartása, valódi bankkártyás fizetés Barion Smart Gateway-en keresztül (admin + ügyfélportál "Fizetések" oldal), webhook + redirect alapú állapot-szinkron, kézi "Fizetve" jelölés banki átutaláshoz, pénzügyi rekonstrukció
-- **Ügyfélportál** – Kezdőlap (metrikák, milestone-ünneplés), Riportok (valódi automata heti/havi generálás Vercel Cronnal + manuális), Jóváhagyások, Üzenetek, Fájlfeltöltés (valós lokális tárolással), saját CRM, Affiliate (valós ajánlás-követés), Beállítások (sötét téma)
+- **Ajánlatok** – kiküldött árajánlatok nyilvántartása (teljesen egyedi árazás, nincs csomag-választó), admin dashboard-összesítő (kiküldött darabszám, összérték, ügyfelenkénti bontás)
+- **Fizetések** – egyszeri/havi díjak nyilvántartása, valódi bankkártyás fizetés Barion Smart Gateway-en keresztül (admin + ügyfélportál "Fizetések" oldal), webhook + redirect alapú állapot-szinkron, kézi "Fizetve" jelölés banki átutaláshoz, automatikus e-számla kiállítás Billingo-n keresztül, pénzügyi rekonstrukció
+- **Ügyfélportál** – Kezdőlap (metrikák, milestone-ünneplés), Riportok (valódi automata heti/havi generálás Vercel Cronnal + manuális, kézzel rögzített weboldal/webshop/AI automatizáció mérőszámokkal kiegészítve), Jóváhagyások, Üzenetek, Anyagfeltöltés (Supabase Storage-ba, weboldal/webshop/AI automatizáció/egyedi szoftver kategóriákba rendezve), saját CRM, Affiliate (valós ajánlás-követés), Beállítások (sötét téma)
 - **PWA telepítés** – manifest, service worker, app ikonok, valódi "Telepítsd appként" gomb (lásd lent)
 - **Sales tab** – az ügynökség saját belső sales pipeline-ja (ugyanaz a CRM UI, más account-kontextus)
 - **Projektek** (Weboldalak / Webshopok / Applikációk / Automatizációk / Egyedi rendszerek) – kategóriánkénti Kanban tábla (`Igényfelmérés → Tervezés → Fejlesztés → Tesztelés → Ügyfél jóváhagyás → Élesítve → Karbantartás`), projekt létrehozása ügyfélhez kötve, felelős-hozzárendelés, büdzsé és határidő követéssel
@@ -221,7 +241,7 @@ Az ügyfél Adatok fülén rögzített belépési adatok (pl. weboldal admin jel
 
 ## Nincs már stub rész
 
-Minden funkció valódi, külső szolgáltatásra épülő integrációval működik (saját API-kulcs nélkül mindegyik graceful fallback-kel, sosem hibával leáll): account/kontakt/csapat CRUD, a teljes CRM pipeline motor, a jóváhagyási lánc (valós fájlfeltöltéssel), a webhook-alapú lead-befogadás, a fájlfeltöltés, a projekt-nyilvántartás, az email küldés (Resend), a fizetés (Barion), a Google Calendar szinkron, a PWA telepítés, a The Code asszisztens (Claude API), a szerződések e-aláírása (Dropbox Sign), az automatikus riport-generálás (Vercel Cron), az affiliate ajánlás-követés, az értékesítési felvétel/onboarding kérdőív, az ügynökség branding és a hitelesítő adatok titkosítása – mind saját Postgres adatbázisra írva.
+Minden funkció valódi, külső szolgáltatásra épülő integrációval működik (saját API-kulcs nélkül mindegyik graceful fallback-kel, sosem hibával leáll): account/kontakt/csapat CRUD, a teljes CRM pipeline motor, a jóváhagyási lánc (valós fájlfeltöltéssel), a webhook-alapú lead-befogadás, a fájlfeltöltés, a projekt-nyilvántartás, az email küldés (Resend), a fizetés (Barion), a Google Calendar szinkron, a PWA telepítés, a Bezlay Solutions asszisztens (Claude API), a szerződések e-aláírása (Dropbox Sign), az automatikus riport-generálás (Vercel Cron), az affiliate ajánlás-követés, az értékesítési felvétel/onboarding kérdőív, az ügynökség branding és a hitelesítő adatok titkosítása – mind saját Postgres adatbázisra írva.
 
 **Tudatos, dokumentált korlátok** (nem hiányzó funkciók, hanem ismert, ésszerű scope-határok):
 
@@ -231,4 +251,4 @@ Minden funkció valódi, külső szolgáltatásra épülő integrációval műk�
 
 ## Adatmodell
 
-Lásd `prisma/schema.prisma` – az összes entitás (Organization, Account, Contact, TeamMember, TeamAssignment, Pipeline, Stage, Opportunity, CustomFieldDefinition, Webhook, Task, Project, ApprovalItem, Payment, Contract, Report, Conversation/Message, FileAsset, CalendarEvent, Credential, AuthToken, Referral, IntakeFormFieldDefinition, IntakeFormResponse) a specifikáció 3. fejezete alapján.
+Lásd `prisma/schema.prisma` – az összes entitás (Organization, Account, Contact, TeamMember, TeamAssignment, Pipeline, Stage, Opportunity, CustomFieldDefinition, Webhook, Task, Project, ApprovalItem, Payment, Contract, Quote, AccountMetric, Report, Conversation/Message, FileAsset, CalendarEvent, Credential, AuthToken, Referral, IntakeFormFieldDefinition, IntakeFormResponse) a specifikáció 3. fejezete alapján.

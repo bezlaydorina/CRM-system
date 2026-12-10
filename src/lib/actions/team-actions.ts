@@ -21,7 +21,7 @@ export async function createTeamMemberAction(formData: FormData) {
       name,
       email,
       phone: String(formData.get("phone") ?? "") || null,
-      jobRole: String(formData.get("jobRole") ?? "CSM"),
+      jobRole: String(formData.get("jobRole") ?? "Ügyfélfelelős"),
       avatarColor: COLORS[Math.floor(Math.random() * COLORS.length)],
     },
   });
@@ -29,7 +29,7 @@ export async function createTeamMemberAction(formData: FormData) {
   const setupUrl = await createStaffSetupToken(member.id);
   await sendEmail({
     to: email,
-    subject: "Meghívó – The Code CRM",
+    subject: "Meghívó – Bezlay Solutions CRM",
     html: staffInviteEmail({ name, setupUrl }),
   });
 

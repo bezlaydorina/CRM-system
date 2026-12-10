@@ -29,7 +29,21 @@ export default async function PortalReportsPage() {
       />
       <Card className="divide-y divide-zinc-100 p-0">
         {reports.map((r) => {
-          const metrics = JSON.parse(r.metrics) as { activeProjects?: number; completedProjects?: number; totalBudget?: number };
+          const metrics = JSON.parse(r.metrics) as {
+            activeProjects?: number;
+            completedProjects?: number;
+            totalBudget?: number;
+            websiteVisitors?: number | null;
+            webshopOrders?: number | null;
+            webshopRevenue?: number | null;
+            automationRuns?: number | null;
+          };
+          const extra = [
+            metrics.websiteVisitors != null ? `${metrics.websiteVisitors} látogató` : null,
+            metrics.webshopOrders != null ? `${metrics.webshopOrders} rendelés` : null,
+            metrics.webshopRevenue != null ? formatHUF(metrics.webshopRevenue) : null,
+            metrics.automationRuns != null ? `${metrics.automationRuns} automatizáció-futás` : null,
+          ].filter(Boolean);
           return (
             <div key={r.id} className="flex items-center justify-between px-4 py-3">
               <div>
@@ -38,6 +52,7 @@ export default async function PortalReportsPage() {
                 </p>
                 <p className="text-xs text-zinc-500">
                   Aktív projektek: {metrics.activeProjects ?? 0} · Lezárva: {metrics.completedProjects ?? 0} · Összbüdzsé: {formatHUF(metrics.totalBudget ?? 0)}
+                  {extra.length > 0 ? ` · ${extra.join(" · ")}` : ""}
                 </p>
               </div>
               <div className="flex items-center gap-2">

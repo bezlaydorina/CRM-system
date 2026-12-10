@@ -8,7 +8,7 @@ import Link from "next/link";
 
 export default async function PortalApprovalsPage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
   const accountId = (await getEffectiveAccountId())!;
-  const { type = "CREATIVE" } = await searchParams;
+  const { type = "LANDING" } = await searchParams;
 
   const items = await prisma.approvalItem.findMany({
     where: { accountId, type, status: { in: ["PENDING_CLIENT", "APPROVED", "REJECTED"] } },
@@ -20,7 +20,7 @@ export default async function PortalApprovalsPage({ searchParams }: { searchPara
     <div>
       <PageHeader title="Jóváhagyások" subtitle="Nézd át és hagyd jóvá a hozzád kiküldött anyagokat" />
       <div className="mb-4 flex gap-2">
-        {APPROVAL_TYPES.filter((t) => t.key !== "IMAGE").map((t) => (
+        {APPROVAL_TYPES.map((t) => (
           <Link
             key={t.key}
             href={`/portal/jovahagyasok?type=${t.key}`}

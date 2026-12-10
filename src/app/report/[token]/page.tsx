@@ -7,6 +7,10 @@ type ProjectReportMetrics = {
   completedProjects?: number;
   totalBudget?: number;
   nextDeadline?: string | null;
+  websiteVisitors?: number | null;
+  webshopOrders?: number | null;
+  webshopRevenue?: number | null;
+  automationRuns?: number | null;
 };
 
 export default async function SharedReportPage({ params }: { params: Promise<{ token: string }> }) {
@@ -19,7 +23,7 @@ export default async function SharedReportPage({ params }: { params: Promise<{ t
   return (
     <div className="flex min-h-screen items-center justify-center bg-zinc-100 p-6">
       <div className="w-full max-w-lg rounded-2xl bg-white p-8 shadow-xl">
-        <p className="text-xs font-medium uppercase text-brand-gold">The Code riport</p>
+        <p className="text-xs font-medium uppercase text-brand-gold">Bezlay Solutions riport</p>
         <h1 className="mt-1 text-xl font-semibold text-brand-text">{report.account.name}</h1>
         <p className="text-sm text-zinc-500">{report.generatedAt.toLocaleDateString("hu-HU")} · {report.period === "WEEK" ? "Heti" : "Havi"} riport</p>
         <div className="mt-6 grid grid-cols-2 gap-4">
@@ -30,6 +34,10 @@ export default async function SharedReportPage({ params }: { params: Promise<{ t
             label="Legközelebbi határidő"
             value={metrics.nextDeadline ? new Date(metrics.nextDeadline).toLocaleDateString("hu-HU") : "—"}
           />
+          {metrics.websiteVisitors != null ? <Metric label="Weboldal látogatók" value={String(metrics.websiteVisitors)} /> : null}
+          {metrics.webshopOrders != null ? <Metric label="Webshop rendelések" value={String(metrics.webshopOrders)} /> : null}
+          {metrics.webshopRevenue != null ? <Metric label="Webshop bevétel" value={formatHUF(metrics.webshopRevenue)} /> : null}
+          {metrics.automationRuns != null ? <Metric label="Automatizáció-futások" value={String(metrics.automationRuns)} /> : null}
         </div>
       </div>
     </div>

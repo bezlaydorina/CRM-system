@@ -58,7 +58,7 @@ export function InstallAppCard() {
     return (
       <div>
         <p className="mb-3 text-sm text-zinc-500">
-          Telepítsd a The Code CRM-et appként, hogy gyorsabban elérd, és offline is megnyíljon.
+          Telepítsd a Bezlay Solutions CRM-et appként, hogy gyorsabban elérd, és offline is megnyíljon.
         </p>
         <button
           onClick={async () => {

@@ -1,29 +1,19 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import clsx from "clsx";
-import { Card, Badge } from "@/components/ui";
+import { Card } from "@/components/ui";
 import { quickSaveAccountAction, createFullAccountAction } from "@/lib/actions/account-actions";
-import { ACCOUNT_PACKAGES, INDUSTRIES, formatHUF } from "@/lib/enums";
+import { INDUSTRIES, formatHUF } from "@/lib/enums";
 
 export function NewAccountForm() {
-  const [packageKey, setPackageKey] = useState<string>("GROWTH");
-  const [customMonthlyFee, setCustomMonthlyFee] = useState(0);
-  const [customSetupFee, setCustomSetupFee] = useState(0);
+  const [monthlyFee, setMonthlyFee] = useState(0);
+  const [setupFee, setSetupFee] = useState(0);
   const [wantsPassword, setWantsPassword] = useState(false);
-
-  const pkg = ACCOUNT_PACKAGES.find((p) => p.key === packageKey) ?? null;
-
-  const { monthlyFee, setupFee } = useMemo(() => {
-    if (pkg?.custom) return { monthlyFee: customMonthlyFee, setupFee: customSetupFee };
-    return { monthlyFee: pkg?.monthlyFee ?? 0, setupFee: pkg?.setupFee ?? 0 };
-  }, [pkg, customMonthlyFee, customSetupFee]);
 
   return (
     <form action={createFullAccountAction} className="space-y-6">
-      <input type="hidden" name="package" value={packageKey} />
-
       <Card>
         <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-zinc-700">🏢 Ügyfél adatok</h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -46,7 +36,7 @@ export function NewAccountForm() {
           <Field label="Keresztnév *" name="contactFirstName" placeholder="János" required />
           <Field label="Telefonszám" name="phone" placeholder="+36 30 123 4567" />
           <Field label="E-mail cím *" name="email" type="email" placeholder="ugyfel@ceg.hu" required />
-          <Field label="Ajánlói kód (opcionális)" name="referralCode" placeholder="THECODE-ABC123" className="sm:col-span-2" />
+          <Field label="Ajánlói kód (opcionális)" name="referralCode" placeholder="BEZLAY-ABC123" className="sm:col-span-2" />
         </div>
 
         <label className="mt-4 flex items-start gap-2 border-t border-zinc-100 pt-4 text-sm">
@@ -62,7 +52,7 @@ export function NewAccountForm() {
 
         <div className="mt-4 border-t border-zinc-100 pt-4">
           <p className="text-xs text-zinc-500">
-            <span className="font-medium text-zinc-600">Gyorsmentés:</span> a fenti adatokkal létrehozza a fiókot. A csomagot és a pénzügyi részt bármikor pótolhatod.
+            <span className="font-medium text-zinc-600">Gyorsmentés:</span> a fenti adatokkal létrehozza a fiókot. Az árazást bármikor pótolhatod.
           </p>
           <button formAction={quickSaveAccountAction} className="mt-2 rounded-lg border border-zinc-300 px-3 py-1.5 text-sm font-medium text-zinc-700 hover:bg-zinc-50">
             💾 Gyorsmentés
@@ -71,63 +61,31 @@ export function NewAccountForm() {
       </Card>
 
       <Card>
-        <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-zinc-700">✨ Csomag</h2>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {ACCOUNT_PACKAGES.map((p) => (
-            <button
-              key={p.key}
-              type="button"
-              onClick={() => setPackageKey(p.key)}
-              className={clsx(
-                "flex flex-col rounded-xl border-2 p-4 text-left transition",
-                packageKey === p.key ? "border-brand-gold bg-brand-gold/10" : "border-zinc-200 hover:border-zinc-300"
-              )}
-            >
-              <span className="flex items-center justify-between">
-                <span className="text-base font-bold uppercase text-brand-text">{p.label}</span>
-                {packageKey === p.key ? <Badge color="indigo">Kiválasztva</Badge> : null}
-              </span>
-              <p className="mt-2 text-xs text-zinc-500">{p.description}</p>
-              {p.custom ? (
-                <span className="mt-3 text-sm font-semibold text-zinc-700">Egyedi ajánlat</span>
-              ) : (
-                <>
-                  <span className="mt-3 text-xs font-medium uppercase text-zinc-400">Havidíj</span>
-                  <span className="text-lg font-bold text-brand-text">{formatHUF(p.monthlyFee)}</span>
-                  <span className="mt-1 text-xs font-medium uppercase text-zinc-400">Setup</span>
-                  <span className="text-sm font-semibold text-zinc-700">{formatHUF(p.setupFee)}</span>
-                </>
-              )}
-            </button>
-          ))}
+        <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-zinc-700">✨ Árazás (teljesen egyedi ajánlat)</h2>
+        <div className="grid grid-cols-2 gap-3">
+          <label className="text-sm font-medium text-zinc-700">
+            Havidíj (Ft)
+            <input
+              name="monthlyFee"
+              type="number"
+              min={0}
+              value={monthlyFee}
+              onChange={(e) => setMonthlyFee(Number(e.target.value))}
+              className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-brand-gold focus:outline-none"
+            />
+          </label>
+          <label className="text-sm font-medium text-zinc-700">
+            Setup díj (Ft)
+            <input
+              name="setupFee"
+              type="number"
+              min={0}
+              value={setupFee}
+              onChange={(e) => setSetupFee(Number(e.target.value))}
+              className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-brand-gold focus:outline-none"
+            />
+          </label>
         </div>
-
-        {pkg?.custom ? (
-          <div className="mt-4 grid grid-cols-2 gap-3 border-t border-zinc-100 pt-4">
-            <label className="text-sm font-medium text-zinc-700">
-              Egyedi havidíj (Ft)
-              <input
-                name="customMonthlyFee"
-                type="number"
-                min={0}
-                value={customMonthlyFee}
-                onChange={(e) => setCustomMonthlyFee(Number(e.target.value))}
-                className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-brand-gold focus:outline-none"
-              />
-            </label>
-            <label className="text-sm font-medium text-zinc-700">
-              Egyedi setup díj (Ft)
-              <input
-                name="customSetupFee"
-                type="number"
-                min={0}
-                value={customSetupFee}
-                onChange={(e) => setCustomSetupFee(Number(e.target.value))}
-                className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-brand-gold focus:outline-none"
-              />
-            </label>
-          </div>
-        ) : null}
       </Card>
 
       <Card>

@@ -12,11 +12,10 @@ export default async function StaffLoginPage({
     <div className="flex flex-1 items-center justify-center bg-gradient-to-br from-brand-maroon to-brand-text px-4">
       <div className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-xl">
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-brand-gold text-lg font-bold text-white">
-            T
-          </div>
-          <h1 className="text-xl font-semibold text-brand-text">The Code &middot; Belső bejelentkezés</h1>
-          <p className="mt-1 text-sm text-zinc-500">Csapattagoknak (Admin, CSM, Sales, Fejlesztő)</p>
+          {/* eslint-disable-next-line @next/next/no-img-element -- statikus Bezlay Solutions logó, teljes egészében */}
+          <img src="/brand/bezlay-logo-full.png" alt="Bezlay Solutions" className="mx-auto mb-3 h-36 w-36 rounded-full object-cover" />
+          <h1 className="text-xl font-semibold text-brand-text">Belső bejelentkezés</h1>
+          <p className="mt-1 text-sm text-zinc-500">Csapattagoknak (Admin, Ügyfélfelelős, Sales, Fejlesztő)</p>
         </div>
         {error ? (
           <p className="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
@@ -30,7 +29,7 @@ export default async function StaffLoginPage({
               name="email"
               type="email"
               required
-              defaultValue="admin@thecode.hu"
+              defaultValue="admin@bezlaysolutions.hu"
               className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-brand-gold focus:outline-none"
             />
           </label>
