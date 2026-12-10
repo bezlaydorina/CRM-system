@@ -48,10 +48,10 @@ export async function uploadObject(path: string, body: Buffer, contentType: stri
  * a böngészőbe). A válasz "url" mezője relatív, ezért elé illesztjük a
  * "{SUPABASE_URL}/storage/v1" részt.
  */
-export async function createSignedUploadUrl(path: string): Promise<{ path: string; url: string } | null> {
+export async function createSignedUploadUrl(path: string): Promise<{ path: string; url: string } | { error: string }> {
   if (!isStorageConfigured()) {
     console.warn("[storage] SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY nincs beállítva - feltöltési link generálás kihagyva.");
-    return null;
+    return { error: "A Supabase Storage nincs beállítva (SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY)." };
   }
   try {
     const res = await fetch(`${SUPABASE_URL}/storage/v1/object/upload/sign/${BUCKET}/${path}`, {
@@ -60,16 +60,18 @@ export async function createSignedUploadUrl(path: string): Promise<{ path: strin
       body: JSON.stringify({}),
     });
     if (!res.ok) {
-      console.error(`[storage] Feltöltési link generálás sikertelen (${path}): ${res.status} ${await res.text()}`);
-      return null;
+      const detail = await res.text();
+      console.error(`[storage] Feltöltési link generálás sikertelen (${path}): ${res.status} ${detail}`);
+      return { error: `Supabase Storage hiba (${res.status}): ${detail}` };
     }
     const data = (await res.json()) as { url?: string };
-    if (!data.url) return null;
+    if (!data.url) return { error: "A Supabase Storage nem adott vissza feltöltési URL-t." };
     const url = data.url.startsWith("http") ? data.url : `${SUPABASE_URL}/storage/v1${data.url}`;
     return { path, url };
   } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
     console.error(`[storage] Feltöltési link generálás sikertelen (${path}):`, error);
-    return null;
+    return { error: message };
   }
 }
 

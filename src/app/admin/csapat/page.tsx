@@ -5,6 +5,7 @@ import { getSession } from "@/lib/auth";
 import { createTeamMemberAction } from "@/lib/actions/team-actions";
 import { connectGoogleCalendarAction, disconnectGoogleCalendarAction } from "@/lib/actions/google-calendar-actions";
 import { DeleteTeamMemberButton } from "@/components/admin/delete-team-member-button";
+import { SetupLinkButton } from "@/components/admin/setup-link-button";
 
 export default async function TeamPage({ searchParams }: { searchParams: Promise<{ q?: string; error?: string; connected?: string }> }) {
   const { q = "", error, connected } = await searchParams;
@@ -51,6 +52,14 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
             <p className="text-xs text-brand-gold">{m.jobRole}</p>
             <p className="mt-1 text-[11px] text-zinc-400">{m.email}</p>
             <p className="text-[11px] text-zinc-400">{m.phone ?? "—"}</p>
+            {!m.passwordHash ? (
+              <div className="mt-2 border-t border-zinc-100 pt-2">
+                <Badge color="amber">Jelszó még nincs beállítva</Badge>
+                <div className="mt-1.5">
+                  <SetupLinkButton teamMemberId={m.id} />
+                </div>
+              </div>
+            ) : null}
             <div className="mt-2 border-t border-zinc-100 pt-2">
               {m.googleCalendarConnected ? (
                 <div className="flex items-center justify-center gap-1.5">

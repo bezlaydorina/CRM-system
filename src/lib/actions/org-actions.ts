@@ -48,7 +48,7 @@ export async function startLogoUploadAction({
   const safeName = fileName.replace(/[^a-zA-Z0-9._-]/g, "_");
   const objectPath = `org/${session.organizationId}/${Date.now()}-${safeName}`;
   const signed = await createSignedUploadUrl(objectPath);
-  if (!signed) return { error: "A feltöltési link generálása sikertelen." } as const;
+  if ("error" in signed) return { error: `A feltöltési link generálása sikertelen: ${signed.error}` } as const;
   return { path: signed.path, uploadUrl: signed.url } as const;
 }
 
