@@ -13,7 +13,7 @@ export default async function ClientLoginPage({
       <div className="w-full max-w-sm rounded-2xl bg-white p-8 shadow-xl">
         <div className="mb-6 text-center">
           {/* eslint-disable-next-line @next/next/no-img-element -- statikus Bezlay Solutions logó, teljes egészében */}
-          <img src="/brand/bezlay-logo-full.png" alt="Bezlay Solutions" className="mx-auto mb-3 h-32 w-32 object-contain" />
+          <img src="/brand/bezlay-logo-full.png" alt="Bezlay Solutions" className="mx-auto mb-3 h-36 w-36 rounded-full object-cover" />
           <h1 className="text-xl font-semibold text-brand-text">Ügyfélportál</h1>
           <p className="mt-1 text-sm text-zinc-500">Jelentkezz be a saját fiókodba</p>
         </div>
