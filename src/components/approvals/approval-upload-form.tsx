@@ -8,7 +8,7 @@ import { startApprovalUploadAction, finishApprovalUploadAction } from "@/lib/act
 export function ApprovalUploadForm({ accounts }: { accounts: { id: string; name: string }[] }) {
   const [accountId, setAccountId] = useState("");
   const [title, setTitle] = useState("");
-  const [type, setType] = useState("CREATIVE");
+  const [type, setType] = useState("LANDING");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);

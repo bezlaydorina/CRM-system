@@ -16,7 +16,7 @@ export default async function PortalPaymentsPage({ searchParams }: { searchParam
       {error ? (
         <div className="mb-4 rounded-lg bg-red-50 px-4 py-2 text-sm text-red-700">
           {error === "barion_not_configured"
-            ? "A bankkártyás fizetés jelenleg nincs beállítva – keresd a The Code csapatát."
+            ? "A bankkártyás fizetés jelenleg nincs beállítva – keresd a Bezlay Solutions csapatát."
             : "A fizetés indítása sikertelen volt, próbáld újra."}
         </div>
       ) : null}

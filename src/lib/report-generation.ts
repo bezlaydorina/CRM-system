@@ -6,7 +6,10 @@ import { formatHUF, isAccountLive } from "@/lib/enums";
 const COMPLETED_STATUSES = ["ELESITVE", "KARBANTARTAS"];
 
 async function computeAccountMetrics(accountId: string) {
-  const projects = await prisma.project.findMany({ where: { accountId } });
+  const [projects, latestMetric] = await Promise.all([
+    prisma.project.findMany({ where: { accountId } }),
+    prisma.accountMetric.findFirst({ where: { accountId }, orderBy: { period: "desc" } }),
+  ]);
   const completedProjects = projects.filter((p) => COMPLETED_STATUSES.includes(p.status)).length;
   const activeProjects = projects.length - completedProjects;
   const totalBudget = projects.reduce((sum, p) => sum + p.budget, 0);
@@ -15,7 +18,17 @@ async function computeAccountMetrics(accountId: string) {
     .filter((d): d is Date => d != null && d > new Date())
     .sort((a, b) => a.getTime() - b.getTime())[0];
 
-  return { activeProjects, completedProjects, totalBudget, nextDeadline: nextDeadline ? nextDeadline.toISOString() : null };
+  return {
+    activeProjects,
+    completedProjects,
+    totalBudget,
+    nextDeadline: nextDeadline ? nextDeadline.toISOString() : null,
+    metricPeriod: latestMetric?.period ?? null,
+    websiteVisitors: latestMetric?.websiteVisitors ?? null,
+    webshopOrders: latestMetric?.webshopOrders ?? null,
+    webshopRevenue: latestMetric?.webshopRevenue ?? null,
+    automationRuns: latestMetric?.automationRuns ?? null,
+  };
 }
 
 /**
@@ -39,6 +52,13 @@ export async function generateAndEmailAutomaticReport(accountId: string, period:
 
     if (!primaryContact?.email) return { ok: false, reason: "no-primary-contact-email" };
 
+    const metricParts = [
+      metrics.websiteVisitors != null ? `${metrics.websiteVisitors} látogató` : null,
+      metrics.webshopOrders != null ? `${metrics.webshopOrders} rendelés` : null,
+      metrics.webshopRevenue != null ? formatHUF(metrics.webshopRevenue) : null,
+      metrics.automationRuns != null ? `${metrics.automationRuns} automatizáció-futás` : null,
+    ].filter(Boolean);
+
     await sendEmail({
       to: primaryContact.email,
       subject: `${period === "WEEK" ? "Heti" : "Havi"} riport – ${account.name}`,
@@ -48,6 +68,7 @@ export async function generateAndEmailAutomaticReport(accountId: string, period:
         activeProjects: metrics.activeProjects,
         completedProjects: metrics.completedProjects,
         totalBudget: formatHUF(metrics.totalBudget),
+        metricsLine: metricParts.length > 0 ? metricParts.join(" · ") : null,
       }),
     });
 

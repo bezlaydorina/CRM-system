@@ -6,7 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { requireStaffSession } from "@/lib/auth";
 import { hashPassword } from "@/lib/password";
 import { createDefaultCrmSetup } from "@/lib/tenant-setup";
-import { ACCOUNT_LIFECYCLE_STAGES, ACCOUNT_PACKAGES } from "@/lib/enums";
+import { ACCOUNT_LIFECYCLE_STAGES } from "@/lib/enums";
 import { sendEmail, getAppUrl } from "@/lib/email";
 import { portalInviteEmail, portalReadyEmail } from "@/lib/email-templates";
 import { createPortalSetupToken } from "@/lib/auth-tokens";
@@ -129,17 +129,15 @@ export async function quickSaveAccountAction(formData: FormData) {
   redirect(`/admin/ugyfelek/${account.id}`);
 }
 
-/** Teljes létrehozás: a kiválasztott csomag (vagy a Next Level egyedi ajánlata) alapján kiszámolt díjakkal. */
+/** Teljes létrehozás: a form-on megadott, teljesen egyedi havidíj/setup díj alapján. */
 export async function createFullAccountAction(formData: FormData) {
   const session = await requireStaffSession();
   const name = String(formData.get("name") ?? "").trim();
   const { email, fullName } = buildPrimaryContactData(formData);
   if (!name || !email || !fullName) return;
 
-  const pkg = ACCOUNT_PACKAGES.find((p) => p.key === String(formData.get("package") ?? "")) ?? null;
-
-  const monthlyFee = pkg?.custom ? Number(formData.get("customMonthlyFee") ?? 0) : pkg?.monthlyFee ?? 0;
-  const setupFee = pkg?.custom ? Number(formData.get("customSetupFee") ?? 0) : pkg?.setupFee ?? 0;
+  const monthlyFee = Number(formData.get("monthlyFee") ?? 0);
+  const setupFee = Number(formData.get("setupFee") ?? 0);
 
   const contractSignedRaw = String(formData.get("contractSignedAt") ?? "");
   const contractSignedAt = contractSignedRaw ? new Date(contractSignedRaw) : null;
@@ -153,7 +151,6 @@ export async function createFullAccountAction(formData: FormData) {
       monthlyFee,
       setupFee,
       contractSignedAt,
-      package: pkg?.key ?? null,
     },
   });
 
@@ -204,7 +201,7 @@ export async function createFullAccountAction(formData: FormData) {
   await createOnboardingTask(session, account.id, account.name, "Vedd fel a kapcsolatot és indítsd el az onboardingot.");
 
   await prisma.activityLogEntry.create({
-    data: { accountId: account.id, type: "CREATED", message: `Ügyfél létrehozva${pkg ? ` (${pkg.label} csomag)` : ""}` },
+    data: { accountId: account.id, type: "CREATED", message: "Ügyfél létrehozva" },
   });
 
   revalidatePath("/admin/ugyfelek");

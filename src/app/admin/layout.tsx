@@ -32,7 +32,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const logoDisplayUrl = org?.logoUrl ? (await resolveFileUrls([org.logoUrl], 60 * 60 * 24))[org.logoUrl] ?? null : null;
 
   return (
-    <AdminShell member={member} accounts={accounts} impersonatedAccount={impersonatedAccount} org={{ name: org?.name ?? "The Code", logoUrl: logoDisplayUrl, primaryColor: org?.primaryColor ?? null }}>
+    <AdminShell member={member} accounts={accounts} impersonatedAccount={impersonatedAccount} org={{ name: org?.name ?? "Bezlay Solutions", logoUrl: logoDisplayUrl, primaryColor: org?.primaryColor ?? null }}>
       {children}
     </AdminShell>
   );

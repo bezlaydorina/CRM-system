@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma";
 
 export function referralCodeForAccount(accountId: string) {
-  return `THECODE-${accountId.slice(0, 6).toUpperCase()}`;
+  return `BEZLAY-${accountId.slice(0, 6).toUpperCase()}`;
 }
 
 /**
@@ -14,7 +14,7 @@ export function referralCodeForAccount(accountId: string) {
 export async function linkReferralIfValid(newAccountId: string, referralCodeInput: string | null | undefined) {
   const raw = (referralCodeInput ?? "").trim().toUpperCase();
   if (!raw) return;
-  const prefix = raw.startsWith("THECODE-") ? raw.slice("THECODE-".length) : raw;
+  const prefix = raw.startsWith("BEZLAY-") ? raw.slice("BEZLAY-".length) : raw;
   if (prefix.length < 6) return;
 
   const referrer = await prisma.account.findFirst({

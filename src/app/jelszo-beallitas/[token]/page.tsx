@@ -22,7 +22,7 @@ export default async function SetPasswordPage({
             T
           </div>
           <h1 className="text-xl font-semibold text-brand-text">Jelszó beállítása</h1>
-          <p className="mt-1 text-sm text-zinc-500">{name ? `Szia, ${name}!` : "The Code"}</p>
+          <p className="mt-1 text-sm text-zinc-500">{name ? `Szia, ${name}!` : "Bezlay Solutions"}</p>
         </div>
 
         {!record ? (

@@ -10,8 +10,8 @@ function layout(title: string, bodyHtml: string) {
               <td style="background-color:#4A102A;padding:24px 32px;">
                 <table role="presentation" cellpadding="0" cellspacing="0">
                   <tr>
-                    <td style="width:36px;height:36px;background-color:#B89A62;border-radius:8px;text-align:center;vertical-align:middle;color:#ffffff;font-weight:bold;font-size:16px;">T</td>
-                    <td style="padding-left:10px;color:#ffffff;font-size:15px;font-weight:600;">The Code</td>
+                    <td style="width:36px;height:36px;background-color:#B89A62;border-radius:8px;text-align:center;vertical-align:middle;color:#ffffff;font-weight:bold;font-size:16px;">B</td>
+                    <td style="padding-left:10px;color:#ffffff;font-size:15px;font-weight:600;">Bezlay Solutions</td>
                   </tr>
                 </table>
               </td>
@@ -44,7 +44,7 @@ export function portalInviteEmail({ contactName, accountName, setupUrl }: { cont
   return layout(
     "Meghívó az ügyfélportálra",
     `<p>Szia ${contactName}!</p>
-     <p>A The Code csapata létrehozta a <strong>${accountName}</strong> ügyfélportál-hozzáférésedet. A belépéshez először állíts be egy jelszót:</p>
+     <p>A Bezlay Solutions csapata létrehozta a <strong>${accountName}</strong> ügyfélportál-hozzáférésedet. A belépéshez először állíts be egy jelszót:</p>
      ${button(setupUrl, "Jelszó beállítása")}
      <p style="color:#70636a;font-size:12px;">Ha ezt nem te kérted, hagyd figyelmen kívül ezt az emailt.</p>`
   );
@@ -54,16 +54,16 @@ export function portalReadyEmail({ contactName, accountName, loginUrl }: { conta
   return layout(
     "Elkészült az ügyfélportálod",
     `<p>Szia ${contactName}!</p>
-     <p>A The Code csapata létrehozta a <strong>${accountName}</strong> ügyfélportál-hozzáférésedet. A belépéshez a jelszavadat tőlünk kapod meg külön csatornán.</p>
+     <p>A Bezlay Solutions csapata létrehozta a <strong>${accountName}</strong> ügyfélportál-hozzáférésedet. A belépéshez a jelszavadat tőlünk kapod meg külön csatornán.</p>
      ${button(loginUrl, "Belépés az ügyfélportálra")}`
   );
 }
 
 export function staffInviteEmail({ name, setupUrl }: { name: string; setupUrl: string }) {
   return layout(
-    "Meghívó a The Code CRM-be",
+    "Meghívó a Bezlay Solutions CRM-be",
     `<p>Szia ${name}!</p>
-     <p>Hozzáférést kaptál a The Code belső CRM rendszeréhez. A belépéshez állíts be egy jelszót:</p>
+     <p>Hozzáférést kaptál a Bezlay Solutions belső CRM rendszeréhez. A belépéshez állíts be egy jelszót:</p>
      ${button(setupUrl, "Jelszó beállítása")}`
   );
 }
@@ -74,18 +74,21 @@ export function reportEmail({
   activeProjects,
   completedProjects,
   totalBudget,
+  metricsLine,
 }: {
   accountName: string;
   reportUrl: string;
   activeProjects: number;
   completedProjects: number;
   totalBudget: string;
+  metricsLine?: string | null;
 }) {
   return layout(
     "Heti riport",
     `<p>Szia!</p>
      <p>Elkészült a <strong>${accountName}</strong> legutóbbi heti riportja:</p>
      <p style="color:#70636a;">Aktív projektek: ${activeProjects} · Lezárva: ${completedProjects} · Összbüdzsé: ${totalBudget}</p>
+     ${metricsLine ? `<p style="color:#70636a;">${metricsLine}</p>` : ""}
      ${button(reportUrl, "Riport megnyitása")}`
   );
 }

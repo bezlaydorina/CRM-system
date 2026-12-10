@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { startFileUploadAction, finishFileUploadAction } from "@/lib/actions/file-actions";
 
 export function FileUploadForm() {
-  const [folder, setFolder] = useState("IMAGES");
+  const [folder, setFolder] = useState("WEBOLDAL");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -55,9 +55,11 @@ export function FileUploadForm() {
     <form onSubmit={handleUpload} className="flex flex-wrap items-end gap-3">
       <input ref={inputRef} name="file" type="file" required className="text-sm" />
       <select value={folder} onChange={(e) => setFolder(e.target.value)} className="rounded-lg border border-zinc-300 px-2 py-1.5 text-sm">
-        <option value="IMAGES">Kép</option>
-        <option value="VIDEOS">Videó</option>
-        <option value="OTHER">Egyéb</option>
+        <option value="WEBOLDAL">Weboldal</option>
+        <option value="WEBSHOP">Webshop</option>
+        <option value="AUTOMATIZACIO">AI automatizáció</option>
+        <option value="EGYEDI_RENDSZER">Egyedi szoftver</option>
+        <option value="EGYEB">Egyéb</option>
       </select>
       <button disabled={pending} className="rounded-lg bg-brand-gold px-4 py-1.5 text-sm font-semibold text-white disabled:opacity-50">
         {pending ? "Feltöltés..." : "Feltöltés"}

@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "The Code CRM",
-  description: "The Code ügynökségi CRM és ügyfélportál",
+  title: "Bezlay Solutions CRM",
+  description: "Bezlay Solutions ügynökségi CRM és ügyfélportál",
 };
 
 export const viewport: Viewport = {

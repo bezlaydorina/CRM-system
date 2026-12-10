@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "The Code CRM",
-    short_name: "The Code",
-    description: "The Code ügynökségi CRM és ügyfélportál",
+    name: "Bezlay Solutions CRM",
+    short_name: "Bezlay Solutions",
+    description: "Bezlay Solutions ügynökségi CRM és ügyfélportál",
     start_url: "/",
     scope: "/",
     display: "standalone",

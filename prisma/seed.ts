@@ -34,36 +34,36 @@ function pick<T>(arr: readonly T[], i: number): T {
 }
 
 async function main() {
-  console.log("Seeding The Code CRM demo data...");
+  console.log("Seeding Bezlay Solutions CRM demo data...");
 
-  const org = await prisma.organization.create({ data: { name: "The Code Zrt." } });
+  const org = await prisma.organization.create({ data: { name: "Bezlay Solutions" } });
 
   const pw = await hashPassword("thecode123");
   const clientPw = await hashPassword("ugyfel123");
 
   const [, csm1, csm2, closer, setter, dev2, developer, dev3, dev4, salesRep] = await Promise.all([
-    prisma.teamMember.create({ data: { organizationId: org.id, name: "Nagy Admin", email: "admin@thecode.hu", passwordHash: pw, jobRole: "Admin", systemRole: "ADMIN", avatarColor: "#6366f1" } }),
-    prisma.teamMember.create({ data: { organizationId: org.id, name: "Kovács Dóra", email: "csm@thecode.hu", passwordHash: pw, jobRole: "CSM", avatarColor: "#0ea5e9", googleCalendarConnected: true } }),
-    prisma.teamMember.create({ data: { organizationId: org.id, name: "Papp Réka", email: "csm2@thecode.hu", passwordHash: pw, jobRole: "CSM", avatarColor: "#14b8a6" } }),
-    prisma.teamMember.create({ data: { organizationId: org.id, name: "Kérészy Levente", email: "closer@thecode.hu", passwordHash: pw, jobRole: "Closer", avatarColor: "#f59e0b", googleCalendarConnected: true } }),
-    prisma.teamMember.create({ data: { organizationId: org.id, name: "Szűcs Bence", email: "setter@thecode.hu", passwordHash: pw, jobRole: "Setter", avatarColor: "#8b5cf6" } }),
-    prisma.teamMember.create({ data: { organizationId: org.id, name: "Fekete Anna", email: "dev2@thecode.hu", passwordHash: pw, jobRole: "Fejlesztő", avatarColor: "#ec4899" } }),
-    prisma.teamMember.create({ data: { organizationId: org.id, name: "Dávid Mirella", email: "fejleszto@thecode.hu", passwordHash: pw, jobRole: "Fejlesztő", avatarColor: "#f43f5e" } }),
-    prisma.teamMember.create({ data: { organizationId: org.id, name: "Simon Zoltán", email: "dev3@thecode.hu", passwordHash: pw, jobRole: "Fejlesztő", avatarColor: "#22c55e" } }),
-    prisma.teamMember.create({ data: { organizationId: org.id, name: "Tóth Marcell", email: "dev4@thecode.hu", passwordHash: pw, jobRole: "Fejlesztő", avatarColor: "#3b82f6", googleCalendarConnected: true } }),
-    prisma.teamMember.create({ data: { organizationId: org.id, name: "Vincze Petra", email: "sales@thecode.hu", passwordHash: pw, jobRole: "Értékesítő", avatarColor: "#eab308" } }),
+    prisma.teamMember.create({ data: { organizationId: org.id, name: "Nagy Admin", email: "admin@bezlaysolutions.hu", passwordHash: pw, jobRole: "Admin", systemRole: "ADMIN", avatarColor: "#6366f1" } }),
+    prisma.teamMember.create({ data: { organizationId: org.id, name: "Kovács Dóra", email: "ugyfelfelelos@bezlaysolutions.hu", passwordHash: pw, jobRole: "Ügyfélfelelős", avatarColor: "#0ea5e9", googleCalendarConnected: true } }),
+    prisma.teamMember.create({ data: { organizationId: org.id, name: "Papp Réka", email: "ugyfelfelelos2@bezlaysolutions.hu", passwordHash: pw, jobRole: "Ügyfélfelelős", avatarColor: "#14b8a6" } }),
+    prisma.teamMember.create({ data: { organizationId: org.id, name: "Kérészy Levente", email: "closer@bezlaysolutions.hu", passwordHash: pw, jobRole: "Closer", avatarColor: "#f59e0b", googleCalendarConnected: true } }),
+    prisma.teamMember.create({ data: { organizationId: org.id, name: "Szűcs Bence", email: "setter@bezlaysolutions.hu", passwordHash: pw, jobRole: "Setter", avatarColor: "#8b5cf6" } }),
+    prisma.teamMember.create({ data: { organizationId: org.id, name: "Fekete Anna", email: "dev2@bezlaysolutions.hu", passwordHash: pw, jobRole: "Fejlesztő", avatarColor: "#ec4899" } }),
+    prisma.teamMember.create({ data: { organizationId: org.id, name: "Dávid Mirella", email: "fejleszto@bezlaysolutions.hu", passwordHash: pw, jobRole: "Fejlesztő", avatarColor: "#f43f5e" } }),
+    prisma.teamMember.create({ data: { organizationId: org.id, name: "Simon Zoltán", email: "dev3@bezlaysolutions.hu", passwordHash: pw, jobRole: "Fejlesztő", avatarColor: "#22c55e" } }),
+    prisma.teamMember.create({ data: { organizationId: org.id, name: "Tóth Marcell", email: "dev4@bezlaysolutions.hu", passwordHash: pw, jobRole: "Fejlesztő", avatarColor: "#3b82f6", googleCalendarConnected: true } }),
+    prisma.teamMember.create({ data: { organizationId: org.id, name: "Vincze Petra", email: "sales@bezlaysolutions.hu", passwordHash: pw, jobRole: "Értékesítő", avatarColor: "#eab308" } }),
   ]);
 
   const staffPool = [csm1, csm2, closer, setter, dev2, developer, dev3, dev4, salesRep];
 
   // ---------------------------------------------------------------------
-  // Internal sales "account" - The Code's own prospect -> paying customer
-  // pipeline, shown under the Sales admin tab.
+  // Internal sales "account" - Bezlay Solutions's own prospect -> paying
+  // customer pipeline, shown under the Sales admin tab.
   // ---------------------------------------------------------------------
   const salesAccount = await prisma.account.create({
     data: {
       organizationId: org.id,
-      name: "The Code - Belső Sales",
+      name: "Bezlay Solutions - Belső Sales",
       status: "ACTIVE",
       isInternalSales: true,
       lifecycleStage: "LIVE",
@@ -81,7 +81,7 @@ async function main() {
         email: `prospekt${i}@example.com`,
         phone: `+36301234${(500 + i).toString().slice(-3)}`,
         company: `Prospekt ${i + 1} Kft.`,
-        opportunityName: `The Code csomag ajánlat #${i + 1}`,
+        opportunityName: `Bezlay Solutions projekt ajánlat #${i + 1}`,
         status: stage.name === "Megnyert" ? "WON" : stage.name === "Elveszett" ? "LOST" : "OPEN",
         value: 150000 + i * 25000,
         source: pick(SOURCES, i),
@@ -109,7 +109,7 @@ async function main() {
   const specs: AccountSpec[] = [
     { name: "Zöld Kert Kft.", website: "zoldkert.hu", industry: "Kertészet", stage: "RETAINED", daysInStage: 62, monthlyFee: 180000, setupFee: 150000, contractSigned: true, lastPaymentDaysAgo: 3 },
     { name: "Aurora Bútor Kft.", website: "aurorabutor.hu", industry: "Lakberendezés", stage: "LIVE", daysInStage: 9, monthlyFee: 220000, setupFee: 180000, contractSigned: true, lastPaymentDaysAgo: 12 },
-    { name: "Napfény Fogászat", website: "napfenyfogaszat.hu", industry: "Egészségügy", stage: "CSM_CONTACT", daysInStage: 2, monthlyFee: 160000, setupFee: 120000, contractSigned: false, lastPaymentDaysAgo: null },
+    { name: "Napfény Fogászat", website: "napfenyfogaszat.hu", industry: "Egészségügy", stage: "KAPCSOLATFELVETEL", daysInStage: 2, monthlyFee: 160000, setupFee: 120000, contractSigned: false, lastPaymentDaysAgo: null },
     { name: "Kristály Ékszer", website: "kristalyekszer.hu", industry: "Kereskedelem", stage: "MEETING", daysInStage: 5, monthlyFee: 140000, setupFee: 100000, contractSigned: false, lastPaymentDaysAgo: null },
     { name: "Prémium Autó Bérlés", website: "premiumautoberles.hu", industry: "Autókölcsönzés", stage: "ONBOARDING_FORM", daysInStage: 4, monthlyFee: 200000, setupFee: 150000, contractSigned: true, lastPaymentDaysAgo: 6 },
     { name: "Balaton Apartman", website: "balatonapartman.hu", industry: "Turizmus", stage: "WAITING_IMAGES", daysInStage: 47, monthlyFee: 170000, setupFee: 130000, contractSigned: true, lastPaymentDaysAgo: 51 },
@@ -175,7 +175,7 @@ async function main() {
 
     // Team assignments
     const csm = pick([csm1, csm2], accountIndex);
-    await prisma.teamAssignment.create({ data: { accountId: account.id, teamMemberId: csm.id, role: "CSM" } });
+    await prisma.teamAssignment.create({ data: { accountId: account.id, teamMemberId: csm.id, role: "Ügyfélfelelős" } });
     await prisma.teamAssignment.create({ data: { accountId: account.id, teamMemberId: closer.id, role: "Closer" } });
     await prisma.teamAssignment.create({ data: { accountId: account.id, teamMemberId: developer.id, role: "Fejlesztő" } });
 
@@ -289,16 +289,17 @@ async function main() {
     });
 
     // Approval items
-    await prisma.approvalItem.create({ data: { accountId: account.id, type: "CREATIVE", title: "Nyitóoldal – bannerkép v1", status: "PENDING_INTERNAL", createdById: dev2.id, fileUrl: "/mock-assets/creative-placeholder.svg" } });
-    await prisma.approvalItem.create({ data: { accountId: account.id, type: "COPY", title: "Weboldal szöveg – v2", status: "PENDING_CLIENT", createdById: dev2.id } });
+    await prisma.approvalItem.create({ data: { accountId: account.id, type: "WEBOLDAL", title: "Nyitóoldal – bannerkép v1", status: "PENDING_INTERNAL", createdById: dev2.id, fileUrl: "/mock-assets/creative-placeholder.svg" } });
+    await prisma.approvalItem.create({ data: { accountId: account.id, type: "WEBSHOP", title: "Webshop checkout – v2", status: "PENDING_CLIENT", createdById: dev2.id } });
     if (accountIndex % 3 === 0) {
       await prisma.approvalItem.create({ data: { accountId: account.id, type: "LANDING", title: "Landing oldal – onboarding review", status: "APPROVED", createdById: dev3.id, decidedAt: daysAgo(2) } });
     }
 
     // Payments + contracts
-    await prisma.payment.create({ data: { accountId: account.id, amount: spec.setupFee, type: "ONE_TIME", status: spec.contractSigned ? "PAID" : "SENT", dueDate: daysAgo(spec.daysInStage + 5), paymentLink: `https://pay.thecode.hu/${account.id.slice(0, 8)}-setup` } });
+    await prisma.payment.create({ data: { accountId: account.id, amount: spec.setupFee, type: "ONE_TIME", status: spec.contractSigned ? "PAID" : "SENT", dueDate: daysAgo(spec.daysInStage + 5), paidAt: spec.contractSigned ? daysAgo(spec.daysInStage + 5) : null, paymentLink: `https://pay.bezlaysolutions.hu/${account.id.slice(0, 8)}-setup` } });
     if (isAccountLive(spec.stage)) {
-      await prisma.payment.create({ data: { accountId: account.id, amount: spec.monthlyFee, type: "MONTHLY", status: spec.lastPaymentDaysAgo != null && spec.lastPaymentDaysAgo < 35 ? "PAID" : "EXPIRED", dueDate: daysAgo(spec.lastPaymentDaysAgo ?? 0), paymentLink: `https://pay.thecode.hu/${account.id.slice(0, 8)}-monthly` } });
+      const monthlyPaid = spec.lastPaymentDaysAgo != null && spec.lastPaymentDaysAgo < 35;
+      await prisma.payment.create({ data: { accountId: account.id, amount: spec.monthlyFee, type: "MONTHLY", status: monthlyPaid ? "PAID" : "EXPIRED", dueDate: daysAgo(spec.lastPaymentDaysAgo ?? 0), paidAt: monthlyPaid ? daysAgo(spec.lastPaymentDaysAgo ?? 0) : null, paymentLink: `https://pay.bezlaysolutions.hu/${account.id.slice(0, 8)}-monthly` } });
     }
     await prisma.contract.create({
       data: {
@@ -316,8 +317,8 @@ async function main() {
     await prisma.message.create({ data: { conversationId: conversation.id, senderType: "CLIENT", clientContactId: primaryContact.id, body: "Szuper, köszönjük! Mikorra várható az első anyag?" } });
 
     // Files
-    await prisma.fileAsset.create({ data: { accountId: account.id, folder: "IMAGES", fileName: "logo.png", fileUrl: "/mock-assets/logo-placeholder.svg", fileType: "image" } });
-    await prisma.fileAsset.create({ data: { accountId: account.id, folder: "VIDEOS", fileName: "termek-bemutato.mp4", fileUrl: "/mock-assets/video-placeholder.svg", fileType: "video" } });
+    await prisma.fileAsset.create({ data: { accountId: account.id, folder: "WEBOLDAL", fileName: "logo.png", fileUrl: "/mock-assets/logo-placeholder.svg", fileType: "image" } });
+    await prisma.fileAsset.create({ data: { accountId: account.id, folder: "EGYEB", fileName: "termek-bemutato.mp4", fileUrl: "/mock-assets/video-placeholder.svg", fileType: "video" } });
 
     // Credentials
     await prisma.credential.create({ data: { accountId: account.id, label: "Weboldal admin belépés", value: `https://${account.website}/wp-admin · admin / (bizalmas)`, isConfidential: true } });
@@ -396,7 +397,7 @@ async function main() {
   }
 
   console.log(`Seed kész: ${specs.length + 1} account, ${staffPool.length + 1} csapattag, ${projectCounter} projekt.`);
-  console.log("Belső belépés: admin@thecode.hu / thecode123");
+  console.log("Belső belépés: admin@bezlaysolutions.hu / thecode123");
   console.log("Ügyfélportál belépés: kapcsolat@zoldkert.hu / ugyfel123");
 }
 

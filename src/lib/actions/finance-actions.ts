@@ -8,6 +8,7 @@ import { generateContractPdf } from "@/lib/contract-pdf";
 import { isDropboxSignConfigured, sendContractForSignature } from "@/lib/dropbox-sign";
 import { rewardReferralIfSigned } from "@/lib/referrals";
 import { uploadObject } from "@/lib/storage";
+import { issueInvoice } from "@/lib/billingo";
 
 function revalidateFinanceSurfaces() {
   revalidatePath("/admin/fizetesek");
@@ -16,28 +17,81 @@ function revalidateFinanceSurfaces() {
   revalidatePath("/admin/sales/szerzodesek");
 }
 
+/**
+ * A fizetési rekord rögzítése után, ha a Billingo (BILLINGO_API_KEY/
+ * BILLINGO_BLOCK_ID) be van állítva, automatikusan kiállít és kiküld egy
+ * valódi e-számlát az ügyfélnek. Nélküle a fizetési rekord ugyanúgy
+ * létrejön, csak a Billingo-mezők (billingoInvoiceId/Number/PdfUrl)
+ * maradnak üresen.
+ */
 export async function createPaymentAction(formData: FormData) {
   await requireStaffSession();
   const accountId = String(formData.get("accountId") ?? "");
   const amount = Number(formData.get("amount") ?? 0);
   if (!accountId || !amount) return;
 
-  await prisma.payment.create({
+  const dueDate = formData.get("dueDate") ? new Date(String(formData.get("dueDate"))) : null;
+
+  const payment = await prisma.payment.create({
     data: {
       accountId,
       amount,
       type: String(formData.get("type") ?? "ONE_TIME"),
       status: "CREATED",
-      dueDate: formData.get("dueDate") ? new Date(String(formData.get("dueDate"))) : null,
+      dueDate,
     },
   });
+
+  const [account, primaryContact] = await Promise.all([
+    prisma.account.findUnique({ where: { id: accountId } }),
+    prisma.contact.findFirst({ where: { accountId, isPrimary: true } }),
+  ]);
+  if (account) {
+    const invoice = await issueInvoice({
+      accountName: account.name,
+      contactEmail: primaryContact?.email ?? null,
+      itemName: `${payment.type === "MONTHLY" ? "Havi díj" : payment.type === "DEPOSIT" ? "Előleg" : "Szolgáltatási díj"} – ${account.name}`,
+      netAmount: amount,
+      dueDate,
+    });
+    if (invoice) {
+      await prisma.payment.update({
+        where: { id: payment.id },
+        data: { billingoInvoiceId: String(invoice.id), billingoInvoiceNumber: invoice.invoiceNumber, billingoPdfUrl: invoice.pdfUrl },
+      });
+    }
+  }
+
   revalidateFinanceSurfaces();
 }
 
 export async function updatePaymentStatusAction(paymentId: string, status: string) {
   await requireStaffSession();
-  await prisma.payment.update({ where: { id: paymentId }, data: { status, dueDate: status === "PAID" ? new Date() : undefined } });
+  await prisma.payment.update({ where: { id: paymentId }, data: { status, paidAt: status === "PAID" ? new Date() : undefined } });
   revalidateFinanceSurfaces();
+}
+
+/** Utólagos/manuális számla-kiállítás egy már létrehozott fizetési rekordhoz (ha az automatikus kiküldés nem történt meg, pl. mert akkor még nem volt beállítva a Billingo). */
+export async function issueInvoiceForPaymentAction(paymentId: string) {
+  await requireStaffSession();
+  const payment = await prisma.payment.findUnique({ where: { id: paymentId }, include: { account: true } });
+  if (!payment) return;
+
+  const primaryContact = await prisma.contact.findFirst({ where: { accountId: payment.accountId, isPrimary: true } });
+  const invoice = await issueInvoice({
+    accountName: payment.account.name,
+    contactEmail: primaryContact?.email ?? null,
+    itemName: `${payment.type === "MONTHLY" ? "Havi díj" : payment.type === "DEPOSIT" ? "Előleg" : "Szolgáltatási díj"} – ${payment.account.name}`,
+    netAmount: payment.amount,
+    dueDate: payment.dueDate,
+  });
+  if (invoice) {
+    await prisma.payment.update({
+      where: { id: payment.id },
+      data: { billingoInvoiceId: String(invoice.id), billingoInvoiceNumber: invoice.invoiceNumber, billingoPdfUrl: invoice.pdfUrl },
+    });
+  }
+  revalidatePath(`/admin/ugyfelek/${payment.accountId}/penzugy`);
 }
 
 export async function createContractAction(formData: FormData) {

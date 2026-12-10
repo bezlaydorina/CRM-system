@@ -96,7 +96,7 @@ export async function syncPaymentFromBarion(barionPaymentId: string) {
 
   const status = mapBarionStatusToPaymentStatus(state.Status);
   if (status !== payment.status) {
-    await prisma.payment.update({ where: { id: payment.id }, data: { status } });
+    await prisma.payment.update({ where: { id: payment.id }, data: { status, paidAt: status === "PAID" ? new Date() : undefined } });
     if (status === "PAID") {
       await prisma.account.update({ where: { id: payment.accountId }, data: { lastPaymentAt: new Date() } });
       await prisma.activityLogEntry.create({

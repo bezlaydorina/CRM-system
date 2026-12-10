@@ -1,4 +1,4 @@
-// The Code CRM - data model
+// Bezlay Solutions CRM - data model
 // NOTE: Enum-like fields are declared as String and validated in
 // application code (see src/lib/enums.ts) rather than as native Prisma
 // enums, so the allowed values can be changed without a migration.
@@ -40,7 +40,7 @@ model TeamMember {
   phone                   String?
   passwordHash            String? // null amíg az invite emailből be nem állítja a sajátját
   avatarColor             String       @default("#6366f1")
-  jobRole                 String // Admin, CSM, Closer, Setter, Fejlesztő, Értékesítő
+  jobRole                 String // Admin, Ügyfélfelelős, Closer, Setter, Fejlesztő, Értékesítő
   systemRole              String       @default("STAFF") // ADMIN | STAFF
   googleCalendarConnected Boolean      @default(false)
   googleRefreshToken      String? // OAuth refresh token - csak szerveroldalon olvasva
@@ -57,6 +57,8 @@ model TeamMember {
   messages         Message[]          @relation("StaffMessages")
   projectsAssigned Project[]
   authTokens       AuthToken[]
+  quotesCreated    Quote[]
+  metricsRecorded  AccountMetric[]
 }
 
 // ---------------------------------------------------------------------------
@@ -72,7 +74,7 @@ model Account {
   website            String?
   industry           String?
   status             String   @default("ACTIVE") // ACTIVE | ARCHIVED
-  lifecycleStage     String   @default("CSM_CONTACT") // see enums.ts ACCOUNT_LIFECYCLE_STAGES
+  lifecycleStage     String   @default("KAPCSOLATFELVETEL") // see enums.ts ACCOUNT_LIFECYCLE_STAGES
   lifecycleEnteredAt DateTime @default(now())
 
   monthlyFee       Float     @default(0)
@@ -87,8 +89,6 @@ model Account {
   nameFormat        String  @default("HU") // HU | EN
   callButtonEnabled Boolean @default(true)
   featureFlags      String  @default("{\"crm\":true,\"calendar\":true}") // JSON
-
-  package String? // START | GROWTH | NEXT_LEVEL - az onboardingnál választott csomag
 
   portalPasswordHash String? // shared portal login fallback
 
@@ -111,6 +111,8 @@ model Account {
   referralsMade    Referral[] @relation("ReferralsMade")
   referralReceived Referral?  @relation("ReferralReceived")
   intakeFormResponses IntakeFormResponse[]
+  quotes           Quote[]
+  metrics          AccountMetric[]
 }
 
 // ---------------------------------------------------------------------------
@@ -170,7 +172,7 @@ model TeamAssignment {
   account      Account    @relation(fields: [accountId], references: [id])
   teamMemberId String
   teamMember   TeamMember @relation(fields: [teamMemberId], references: [id])
-  role         String // Closer, Setter, CSM, Fejlesztő, Admin
+  role         String // Closer, Setter, Ügyfélfelelős, Fejlesztő, Admin
 
   @@unique([accountId, teamMemberId, role])
 }
@@ -395,10 +397,55 @@ model Payment {
   type             String       @default("ONE_TIME") // ONE_TIME|MONTHLY|DEPOSIT
   status           String       @default("CREATED") // CREATED|SENT|PAID|EXPIRED|PENDING
   dueDate          DateTime?
+  paidAt           DateTime?
   paymentLink      String? // legutóbb generált Barion GatewayUrl
   barionPaymentId  String? // Barion PaymentId - a callback és az állapot-lekérdezés ezen keresztül azonosít
   depositRemaining Float?
+  billingoInvoiceId     String? // Billingo számla-azonosító, ha a számla kiállításra került
+  billingoInvoiceNumber String? // a Billingo által adott emberi olvasható számlaszám
+  billingoPdfUrl         String? // a Billingo számla publikus PDF letöltési linkje
   createdAt        DateTime     @default(now())
+}
+
+// ---------------------------------------------------------------------------
+// Ajánlatok (quotes) - staff által kiküldött árajánlatok nyilvántartása,
+// teljesen egyedi (nem csomag-alapú) árazás mellett.
+// ---------------------------------------------------------------------------
+
+model Quote {
+  id          String      @id @default(cuid())
+  accountId   String
+  account     Account     @relation(fields: [accountId], references: [id])
+  title       String
+  amount      Float
+  status      String      @default("SENT") // SENT|ACCEPTED|REJECTED
+  createdById String?
+  createdBy   TeamMember? @relation(fields: [createdById], references: [id])
+  createdAt   DateTime    @default(now())
+  respondedAt DateTime?
+}
+
+// ---------------------------------------------------------------------------
+// Kézzel rögzített riport-mérőszámok (weboldal/webshop/AI automatizáció) -
+// amíg nincs valós analitika-API-integráció bekötve, staff havonta kézzel
+// rögzíti ezeket, és a riport-generálás ezt veszi fel a projekt-adatok mellé.
+// ---------------------------------------------------------------------------
+
+model AccountMetric {
+  id              String      @id @default(cuid())
+  accountId       String
+  account         Account     @relation(fields: [accountId], references: [id])
+  period          String // "YYYY-MM"
+  websiteVisitors Int?
+  webshopOrders   Int?
+  webshopRevenue  Float?
+  automationRuns  Int?
+  note            String?
+  recordedById    String?
+  recordedBy      TeamMember? @relation(fields: [recordedById], references: [id])
+  createdAt       DateTime    @default(now())
+
+  @@unique([accountId, period])
 }
 
 model Contract {
@@ -456,7 +503,7 @@ model FileAsset {
   id         String   @id @default(cuid())
   accountId  String
   account    Account  @relation(fields: [accountId], references: [id])
-  folder     String   @default("IMAGES") // IMAGES|VIDEOS|OTHER
+  folder     String   @default("EGYEB") // WEBOLDAL|WEBSHOP|AUTOMATIZACIO|EGYEDI_RENDSZER|EGYEB
   fileName   String
   fileUrl    String
   fileType   String   @default("image")

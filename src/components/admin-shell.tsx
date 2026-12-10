@@ -80,11 +80,12 @@ export function AdminShell({
               </NavLink>
               <NavLink href="/admin/uzenetek">Üzenetek</NavLink>
               <NavLink href="/admin/feladatok">Feladatok</NavLink>
-              <NavLink href="/admin/jovahagyas">CSM Jóváhagyás</NavLink>
+              <NavLink href="/admin/jovahagyas">Jóváhagyások</NavLink>
               <NavLink href="/admin/naptar">Naptár</NavLink>
               <NavLink href="/admin/ugyfelek">Ügyfelek</NavLink>
               <NavLink href="/admin/crm">CRM</NavLink>
               <NavLink href="/admin/fizetesek">Fizetések</NavLink>
+              <NavLink href="/admin/ajanlatok">Ajánlatok</NavLink>
               <NavLink href="/admin/szerzodesek">Szerződések</NavLink>
               <div className="my-2 border-t border-white/10" />
               <NavLink href="/admin/projektek/weboldalak">Weboldalak</NavLink>
