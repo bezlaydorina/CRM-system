@@ -49,7 +49,8 @@ export function AdminShell({
             // eslint-disable-next-line @next/next/no-img-element -- felhasználó által feltöltött logó
             <img src={org.logoUrl} alt={org.name} className="h-8 w-8 rounded-lg object-contain" />
           ) : (
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-gold text-sm font-bold">{org.name.slice(0, 1).toUpperCase()}</div>
+            // eslint-disable-next-line @next/next/no-img-element -- statikus alapértelmezett Bezlay Solutions embléma
+            <img src="/icons/icon-512.png" alt={org.name} className="h-8 w-8 rounded-lg object-contain" />
           )}
           <div>
             <p className="text-sm font-semibold leading-tight">{org.name}</p>

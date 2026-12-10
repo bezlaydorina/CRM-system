@@ -5,12 +5,10 @@ import { useRouter } from "next/navigation";
 import { updateOrganizationBrandingAction, startLogoUploadAction, finishLogoUploadAction } from "@/lib/actions/org-actions";
 
 export function OrganizationBrandingForm({
-  orgName,
   logoDisplayUrl,
   primaryColor,
   customDomain,
 }: {
-  orgName: string;
   logoDisplayUrl: string | null;
   primaryColor: string | null;
   customDomain: string | null;
@@ -68,7 +66,8 @@ export function OrganizationBrandingForm({
           // eslint-disable-next-line @next/next/no-img-element -- felhasználó által feltöltött, nem build-időben ismert méretű logó
           <img src={logoDisplayUrl} alt="Logó" className="h-10 w-10 rounded-lg object-contain" />
         ) : (
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-gold text-sm font-bold text-white">{orgName.slice(0, 1)}</div>
+          // eslint-disable-next-line @next/next/no-img-element -- statikus alapértelmezett Bezlay Solutions embléma
+          <img src="/icons/icon-512.png" alt="Logó" className="h-10 w-10 rounded-lg object-contain" />
         )}
         <label className="text-xs font-medium text-zinc-600">
           Logó csere

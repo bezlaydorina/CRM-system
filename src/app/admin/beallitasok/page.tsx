@@ -23,7 +23,7 @@ export default async function AdminSettingsPage() {
         <Card>
           <h2 className="mb-3 text-sm font-semibold text-zinc-700">Ügynökség</h2>
           <p className="text-sm text-zinc-600">Név: {org?.name}</p>
-          <OrganizationBrandingForm orgName={org?.name ?? "Bezlay Solutions"} logoDisplayUrl={logoDisplayUrl} primaryColor={org?.primaryColor ?? null} customDomain={org?.customDomain ?? null} />
+          <OrganizationBrandingForm logoDisplayUrl={logoDisplayUrl} primaryColor={org?.primaryColor ?? null} customDomain={org?.customDomain ?? null} />
         </Card>
         <Card>
           <h2 className="mb-3 text-sm font-semibold text-zinc-700">Saját profil</h2>
